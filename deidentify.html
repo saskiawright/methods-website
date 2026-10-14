@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we de-identify — Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="home-mockup-v8.html">Home</a>
+  <a href="blog-mockup.html" class="current">Blog</a>
+  <a href="resources-mockup.html">Resources</a>
+  <a href="about-mockup.html">About</a>
+</nav>
+
+<a class="back-link" href="blog-mockup.html">&larr; All posts</a>
+
+<header class="post-header">
+  <h1 class="post-title">How we de-identify</h1>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+</header>
+
+<div class="post-body">
+<p>Done by hand, de-identifying transcripts is slow and tedious. We wanted to speed it up, but also to make sure none of the data was handed to an LLM or any other software that is not secure. So we wrote a Python script that runs locally.</p>
+
+<p>The heart of it is a spreadsheet we built, with every real name, every nickname, and any shortened form paired to a pseudonym. The script goes through each transcript and replaces the real names with their pseudonyms. We also gave it a list of the gangs and public figures who come up, so it leaves those names alone, since they are not the people whose identities we are protecting.</p>
+
+<p>After that, a second step checks our work and suggests any names we might have missed. We run a tool called Presidio, which is open source and finds personal information in text using a name-recognition model. We downloaded it and run it on our own machine, so the information that runs through it stays local. It reads back over the transcript and points us to any name it thinks we have missed, ignoring the pseudonyms we already put in and the public figures and gangs on our list.</p>
+
+<p>At the end, a person read the whole transcript to be sure it was fully de-identified. The script does not replace that check. It just makes the process much quicker.</p>
+</div>
+
+<footer>
+  <nav>
+    <a href="home-mockup-v8.html">Home</a>
+    <a href="blog-mockup.html">Blog</a>
+    <a href="resources-mockup.html">Resources</a>
+    <a href="about-mockup.html">About</a>
+  </nav>
+</footer>
+
+</body>
+</html>

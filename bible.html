@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eighteen Ways of Reading the Bible — Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="home-mockup-v8.html">Home</a>
+  <a href="blog-mockup.html" class="current">Blog</a>
+  <a href="resources-mockup.html">Resources</a>
+  <a href="about-mockup.html">About</a>
+</nav>
+
+<a class="back-link" href="blog-mockup.html">&larr; All posts</a>
+
+<header class="post-header">
+  <h1 class="post-title">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</h1>
+  <div class="post-meta"><span>Daniel &Aacute;vila Vera</span><span>&middot;</span><span>08.10.2026</span><span>&middot;</span><span class="post-format">ESSAY</span></div>
+  <p class="post-deck">Language model qualitative tagging, design choices, and their effects on empirical estimates. Researchers increasingly let an AI do the coding before the regression. Using the Bible as a test bench, this piece shows how much the choices behind that coding &mdash; the model, the prompt, the language, the definition of a concept &mdash; can move the result.</p>
+</header>
+
+<div class="post-body">
+
+<p class="pdf-note">This essay has eighteen charts and figures that aren't reproduced below yet &mdash; waiting on Daniel's original image exports. <a href="assets/bible_ai_labeler.pdf">Read the full piece with all charts (PDF) &rarr;</a></p>
+
+<p>In the second book of Samuel, King David decides to count his people. The text is blunt about why: &ldquo;the anger of the Lord was kindled against Israel, and he moved David against them to say, Go, number Israel and Judah.&rdquo; David gives the order to Joab, the captain of the host, and Joab hesitates. &ldquo;Why doth my lord the king delight in this thing?&rdquo; But &ldquo;the king's word prevailed against Joab, and against the captains of the host.&rdquo;</p>
+
+<p>The commanders spend nine months and twenty days crossing the country. They come back with the figures (eight hundred thousand men who can draw the sword in Israel, five hundred thousand in Judah) and then, in the quiet understatement of the King James Version, &ldquo;David's heart smote him after that he had numbered the people.&rdquo; What follows is the story we all know: God's wrath in the format of a plague. &ldquo;There died of the people from Dan even to Beer-sheba seventy thousand men.&rdquo;</p>
+
+<p>The Bible had already warned about this. In Exodus, God tells Moses that when he takes the sum of the Israelites, &ldquo;every man&rdquo; must give &ldquo;a ransom for his soul&rdquo;, half a shekel, &ldquo;that there be no plague among them, when thou numberest them.&rdquo; A head count and a payment in the same verse: an early lesson that states count people in order to charge them, with a plague as the enforcement mechanism.</p>
+
+<p>Besides this historical concerns about the effects of censing, I raise the question: can we track the topic of taxing accross the bible using AI? is 2 Samuel 24 a chapter about taxes? This is a good showcase to understand the natural limitations and perks of using AI for qualitative marking. Nobody mentions money. A plain word list for tax vocabulary (tax, tribute, census, publican, toll and their Spanish equivalents) finds nothing in it, because the King James says &ldquo;number&rdquo;, not &ldquo;census&rdquo;.</p>
+
+<p>Let's look at this quick example: I asked nine AI coders (three language models times three ways of promping question), to rate from 0 to 100 how much that chapter talks about taxes.</p>
+
+<table>
+<tr><th>2 Samuel 24, tax salience (0&ndash;100)</th><th>Minimal prompt</th><th>Rubric prompt</th><th>Few-shot prompt</th></tr>
+<tr><td><code>gpt-4.1-nano</code> (smallest model)</td><td>1</td><td>25</td><td><strong>90</strong></td></tr>
+<tr><td><code>gpt-4.1-mini</code></td><td>0</td><td>50</td><td>20</td></tr>
+<tr><td><code>gpt-5-mini</code></td><td>0</td><td>25</td><td>10</td></tr>
+</table>
+
+<p>Zero to ninety. Three of the nine say the chapter does not mention taxes at all. Across all eighteen setups I tried (the same nine in English plus nine in Spanish) it is one of the ten chapters of the Bible the coders disagree about most.</p>
+
+<p>I'm asking nothing exotic, a task that more and more is embedded into social scientist enthusiasm with the use of AI: they were given some text and asked to identify the existence of a concept.</p>
+
+<h2>The research questions</h2>
+
+<p>The Bible is a good laboratory for this example, partly because it is full of economics. Debts are cancelled every seventh year (Deuteronomy 15). Land returns to its original family in the jubilee (Leviticus 25). Charging interest to the poor is forbidden (Exodus 22). Honest weights and measures are mandatory (Deuteronomy 25), and wages must be paid before the sun goes down (Deuteronomy 24). To get a sense of scale, I built a crude word list for six economic themes: trade, production, labor, credit and debt, wealth and poverty, and taxes and tribute. It finds at least one of them in 68% of English chapters, and three or more in 11%. (The labor list includes &ldquo;servant&rdquo;, which in the King James is also how people politely refer to themselves in front of a king, so read 68% as generous.)</p>
+
+<p>I used that background to run an experiment with four questions:</p>
+<ol>
+<li><strong>How much does the answer change when only the coding changes?</strong> Same text, same regression; I vary the model, the wording of the prompt and the language.</li>
+<li><strong>Which of those choices matters most?</strong></li>
+<li><strong>Does it depend on what you code, and how you slice it?</strong> Taxes, an index of economic activity, violence; and a rating versus extracting people and places.</li>
+<li><strong>Does a ready-made tool fix it?</strong> I tried GABRIEL, OpenAI's toolkit for this kind of measurement.</li>
+</ol>
+
+<p>This casestudy will revolve around a substantive question underneath that is deliberately open: <em>what changes in the way the Bible talks about taxes when the story reaches the coming of Christ?</em> I will say &ldquo;what changes&rdquo;, not &ldquo;what is the effect&rdquo;. Nobody has a strong prior about the answer (hopefully you do, disengaged reader), which is exactly the situation in which coding choices do the most damage.</p>
+
+<p>And the short answers:</p>
+<ul>
+<li><strong>Very much.</strong> In an earlier difference-in-differences version of this analysis (the usual design, which I dropped), eighteen codings of the same chapters gave estimates from &minus;1.4 to +4.6 points, and one was &ldquo;statistically significant&rdquo;. In the design I kept, all eighteen agree that tax talk falls at the Nativity, by anything from 0.1 to 2.3 standard deviations, while a plain word list says it does not.</li>
+<li><strong>It depends on the design.</strong> In the earlier version the model and the prompt mattered about equally. In the design I kept, the model accounts for more than half of the variation and the prompt for little.</li>
+<li><strong>It depends on what you code.</strong> &ldquo;Taxes&rdquo; turns out to be three things moving in different directions. And the concept I expected to be the most fragile (violence) was the most robust.</li>
+<li><strong>Not by itself.</strong> GABRIEL adds useful things (multi-run averaging, the passages behind a code, a function that finds what separates two sets of texts), but how you word the attribute still moves the answer more than the noise averaging removes.</li>
+<li><strong>Not the usual way.</strong> The usual difference-in-differences failed its own check (the two groups do not move in parallel). The design I kept is better, and still imperfect.</li>
+</ul>
+
+<p>As you can see, you can land in any region of the certainty spectrum given the model you choose to code.</p>
+
+<h2>The corpus, a library without a librarian</h2>
+
+<p>I chose the Bible for its literary merits, sure. But mostly because it is in the public domain, exists in every language, and comes divided into tidy chapters.</p>
+
+<p>It is also a good stress test, because it is not one text.</p>
+
+<div class="chart-slot">[chart: book length by Testament &mdash; Old Testament 39 books / 612,615 words, New Testament 27 books / 180,852 words]</div>
+
+<p>Each bar is a book, in canonical order: purple for the Old Testament (39 books), orange for the New (27). They run from Psalms, with about 43,800 words, to the third letter of John, with 295. The whole thing is 1,189 chapters and about 793,000 words in the King James Version. Chapters are the unit I code, one per model call, and they run from 33 words (Psalm 117) to 2,467 (Psalm 119). A single instruction has to work on all of them.</p>
+
+<p>I used two translations of the same text: the King James Version in English, and the Reina-Valera 1909 in Spanish. That lets me ask whether the <em>language</em> of the text changes the answer.</p>
+
+<div class="chart-slot">[chart: chapter length distribution and English&ndash;Spanish word-count comparison]</div>
+
+<p>A quick look at the two versions. The left panel shows chapter lengths (the typical chapter has about 630 words, roughly a page and a half, in both Testaments). The middle panel puts English against Spanish for the same chapter: Spanish needs about 11% fewer words. The right panel counts distinct words: Spanish packs more variety into fewer words, because verbs and adjectives change form. The two texts tell the same story, in not quite the same words.</p>
+
+<p>To get a feel for the content, I also mapped the chapters: each dot is a chapter, and chapters that use similar words sit close together.</p>
+
+<div class="chart-slot">[chart: map of Bible chapters by word similarity, with tax-related chapters ringed]</div>
+
+<p>The orange cloud at the top right is the New Testament, which separates into the Gospels and the letters. The purple Old Testament sprawls into regions of law, poetry, prophecy and genealogy. The black rings mark chapters that contain a tax-related word, and they gather in the Gospels and around Ezra, with stragglers elsewhere. Only about 6% of chapters have one. The thing I am about to ask machines to measure is, most of the time, absent.</p>
+
+<h2>The experiment, step by step</h2>
+
+<p>Here is the whole pipeline in six steps:</p>
+<ol>
+<li><strong>Take a chapter</strong> of the Bible (one language at a time).</li>
+<li><strong>Wrap it in a prompt</strong>: the instructions telling the model what to look for.</li>
+<li><strong>Send it to a model</strong> (one call per chapter).</li>
+<li><strong>Receive a code</strong>, a short piece of structured text, for example <code>{"rating": 50, "mentions": true}</code>: &ldquo;tax salience 50, yes it mentions taxes&rdquo;. That is one row of a spreadsheet.</li>
+<li><strong>Arrange</strong> the rows and run a regression on them.</li>
+<li><strong>Repeat</strong> for every combination of the choices below, and compare the 18 resulting estimates.</li>
+</ol>
+
+<p>Step 2 is where researchers make choices they barely notice, so here is what I changed, with examples. First, the prompt:</p>
+
+<table>
+<tr><th>Prompt style</th><th>What you tell the model</th><th>Real example (shortened)</th><th>Human equivalent</th><th>What it leaves open</th></tr>
+<tr><td><strong>Minimal</strong></td><td>Just the question</td><td><em>&ldquo;How much does this text talk about taxes? Give a 0&ndash;100 rating&hellip;&rdquo;</em></td><td>Telling an RA &ldquo;code the taxes&rdquo; and leaving</td><td>Everything: what counts as a tax, what a 40 means</td></tr>
+<tr><td><strong>Rubric</strong></td><td>A definition, an anchored scale, a rule of evidence</td><td><em>&ldquo;Taxation includes any tax, tribute, census/enrolment for tax purposes, tithe-as-levy, tolls, customs, forced payments to a ruler&hellip; 0 = absent, 25 = a passing mention&hellip; 100 = the central topic. Judge only what the text says.&rdquo;</em></td><td>A codebook</td><td>Your definition, which may not be anyone else's</td></tr>
+<tr><td><strong>Few-shot</strong></td><td>A few solved examples</td><td><em>&ldquo;A chapter where a king imposes tribute on a conquered people &rarr; rating 70, mentions: true&rdquo;</em></td><td>Training a coder on practice cases</td><td>Whether the examples are representative: models imitate them</td></tr>
+</table>
+
+<p>I did not test chain-of-thought (asking for reasoning before the score), averaging several runs, or pairwise comparison (showing two passages and asking which has more of the trait). Those are real options. You should definetly try them!</p>
+
+<p>A rubric looks like rigor, and partly it is. It is also a list of decisions. I decided that tithes count only &ldquo;as a levy&rdquo; and that customs duties count. Borges wrote about a classification of animals attributed to a certain Chinese encyclopedia, with categories such as animals that belong to the Emperor, embalmed animals, and those that from a distance resemble flies. His point was that every classification of the universe is arbitrary and conjectural. A codebook for &ldquo;taxation&rdquo; (admittedly less funny) is not less arbitrary.</p>
+
+<p>The other things I varied:</p>
+
+<table>
+<tr><th>Lever</th><th>Options</th><th>Why it might matter</th></tr>
+<tr><td><strong>Model</strong></td><td><code>gpt-4.1-nano</code> (smallest), <code>gpt-4.1-mini</code>, <code>gpt-5-mini</code></td><td>Different models have different tendencies, such as how often they say &ldquo;yes&rdquo;</td></tr>
+<tr><td><strong>Language</strong></td><td>English (KJV), Spanish (Reina-Valera 1909)</td><td>Same verses, but &ldquo;taxed&rdquo; in English and <em>empadronada</em> (registered) in Spanish</td></tr>
+<tr><td><strong>Task</strong></td><td>A 0&ndash;100 rating, a yes/no flag, extraction of people, places and dates</td><td>Extraction feels objective; ratings feel subjective. Both turn out to be choices</td></tr>
+<tr><td><strong>Concept</strong></td><td>Taxes (and its three components), an index of economic activity (6 dimensions), violence</td><td>To see whether fragility depends on what you measure</td></tr>
+</table>
+
+<p>Model &times; prompt &times; language gives 3 &times; 3 &times; 2 = <strong>18 codings</strong> of the same text per concept.</p>
+
+<p>One more coder I used: <strong>GABRIEL.</strong>, an OpenAI package that gets its own section below. I ran its <code>rate</code> function on every chapter with the same two models as my own prompts (<code>gpt-4.1-mini</code> and <code>gpt-5-mini</code>), so it counts as two extra codings (the black diamonds in the results).</p>
+
+<h2>The design</h2>
+
+<p>To see how much these choices matter downstream, I used a regression and a question to ask it. The question cannot be &ldquo;what is the effect of the coming of Christ on taxes&rdquo;: the data cannot tell us that. The Nativity coincides with Roman rule (Luke 2 is a Roman census), and the texts on either side differ in author, genre and language. What I can measure is what <em>changes in the text</em> at that boundary.</p>
+
+<p>I did not use the usual difference-in-differences (New Testament books against Old Testament books, second half of each book against the first). It rests on the two groups moving in parallel before the &ldquo;treatment&rdquo;, and in this text they do not, and it also needs an event, which was hard to pinpoint within each testament.</p>
+
+<p>So I used a design that asks a narrower question and makes no causal claim:</p>
+<ul>
+<li><strong>Chapters in narrative order.</strong> I kept the <em>narrative spine</em>: Genesis to Esther without 1&ndash;2 Chronicles (which retell Samuel and Kings), then the four Gospels and Acts. That is 488 chapters, 371 before the cutoff and 117 after. Prophets, psalms and letters are out, because where they belong in time is debatable and dating them would be one more coding decision.</li>
+<li><strong>A regression discontinuity.</strong> Fit a line to the chapters just before the cutoff and another to the chapters just after, and read the <em>jump</em> between them at the cutoff. I used the <code>RegressionDiscontinuity</code> estimator of <code>diff-diff</code> (Gerber, 2026), with its default bandwidth selection, plus fixed windows of 15, 30 and 60 chapters as a sensitivity check. Outcomes are standardized, so jumps are in standard deviations.</li>
+<li><strong>Placebo cutoffs instead of trusting a p-value.</strong> Neighbouring chapters are similar, so standard errors are optimistic. I computed the same jump at every other cutoff in the spine, and asked where the Nativity jump ranks. If the boundary were special, its jump would beat almost all of the others.</li>
+<li><strong>A split of &ldquo;taxes&rdquo; into three things:</strong> state tribute (taxes, tribute, tolls, publicans), religious dues (tithes, temple payments) and census (counting or registering people).</li>
+</ul>
+
+<p><strong>The regression.</strong> Around the cutoff, the model fits a straight line on each side and measures the gap between them, using weighted least squares, with weights that shrink with distance from the cutoff.</p>
+
+<p>Each term, in plain words: <em>i</em> indexes a chapter on the narrative spine. <em>y<sub>i</sub></em> is the coded outcome for chapter <em>i</em>, standardized within each coding. <em>x<sub>i</sub></em> is the running variable: the chapter's position in the story minus the position of the cutoff. <em>D<sub>i</sub></em> equals 1 if the chapter comes after the Nativity and 0 otherwise. <em>&tau;</em> is the parameter of interest, the jump at the cutoff: a negative <em>&tau;</em> means tax talk falls at the Nativity. <em>h</em> is the bandwidth, the number of chapters near the cutoff the regression actually uses.</p>
+
+<p>The headline estimates use the package's bias-corrected version of <em>&tau;</em> with robust confidence intervals. The fixed-window jumps and the placebo comparison use the plain estimate. For a placebo cutoff, I run the same regression with <em>x<sub>i</sub></em> measured from a different chapter instead of the Nativity.</p>
+
+<table>
+<tr><th></th><th>The usual difference-in-differences (not used)</th><th>Regression discontinuity at the Nativity (used)</th></tr>
+<tr><td><strong>Question</strong></td><td>Does tax talk rise later in New Testament books, relative to the Old?</td><td>What changes in the text at the coming of Christ?</td></tr>
+<tr><td><strong>Units</strong></td><td>66 books, by quarter</td><td>488 chapters in narrative order</td></tr>
+<tr><td><strong>Estimator</strong></td><td>Difference-in-differences</td><td>Regression discontinuity, plus placebo cutoffs</td></tr>
+<tr><td><strong>Main weakness</strong></td><td>No treatment event; parallel trends fail</td><td>Few chapters near the cutoff; Rome, genre, author and language are confounded</td></tr>
+<tr><td><strong>Causal claim</strong></td><td>Implied</td><td>None</td></tr>
+</table>
+
+<p>The coding behind this design cost about $6.90 in API calls: $2.90 for the tax ratings of the 488 chapters, $3.20 for the three-way split of taxes, and $0.80 for the re-runs.</p>
+
+<h2>The result, eighteen readings of one boundary</h2>
+
+<div class="chart-slot">[chart: tax talk along the narrative spine, 18 codings overlaid, 25-chapter rolling average]</div>
+
+<p>The LLM codings, whatever the model, prompt or language, agree that tax talk peaks in Ezra and Nehemiah, just before the cutoff, and then falls. The word list tells a different story: a surge of tax words in the Gospels. (My guess is publicans, tribute and the temple tax; I have not checked.) The two disagree about <em>where</em> the tax talk is.</p>
+
+<div class="chart-slot">[chart: forest plot, 18 codings, jump at the Nativity from &minus;2.30 to &minus;0.10 SD, 1 of 18 significant]</div>
+
+<p>Same chapters, same estimator, and the answers run from &minus;2.30 to &minus;0.10 standard deviations. All 18 LLM codings say tax talk falls, but only one clears the 5% bar, and most intervals cross zero. The word list says +0.15 in English and +0.11 in Spanish. The black diamonds are GABRIEL's <code>rate</code>, run on every chapter with the same two models as my own prompts: &minus;0.63 and &minus;0.92, in the middle of the cloud and, like every LLM coding, below zero.</p>
+
+<p>The sign is robust across LLM codings, the size varies twenty-fold. The window around the cutoff is also a choice: with fixed windows of 15, 30 and 60 chapters the jump ranges from &minus;3.12 to +0.15, &minus;2.38 to &minus;0.37 and &minus;2.11 to &minus;0.26, and two codings change sign.</p>
+
+<p>Is the Nativity an unusual boundary, though? This is what the placebo cutoffs are for.</p>
+
+<div class="chart-slot">[chart: placebo-cutoff ranks &mdash; in 4 of 18 codings the Nativity jump beats 95% of other cutoffs]</div>
+
+<p>The dot is the Nativity jump, the grey bar spans where 90% of the jumps at other cutoffs fall, and the number on the right is the rank (100% means the Nativity jump beats every other). For the LLM codings the rank runs from 63% to 100%, with a median of 90%, and the Nativity jump beats 95% of the other cutoffs in only 4 of 18 codings. For the word list the rank is 37% and 10%, and for GABRIEL 83% and 93%. Whether the Nativity is &ldquo;an unusual boundary&rdquo; depends on who codes the text.</p>
+
+<h2>The suspects, which choice matters most</h2>
+
+<p>Mmany knobs, Many answers. Which one is responsible? A standard tool for this is a <em>variance decomposition</em>, also known as an ANOVA.</p>
+
+<p>We line up the 18 estimates, and if they differ (like in this case) we ask how much of that spread you could explain if you only knew which <em>model</em> produced each estimate. Then add the <em>prompt</em>, then the <em>language</em>. Whatever is left over goes in a final bucket. It works like asking how much of the variation in students' exam grades comes from the school, how much from the teacher, and how much is something else.</p>
+
+<div class="chart-slot">[chart: variance decomposition &mdash; model 53&ndash;57%, prompt 6&ndash;8%, language 1&ndash;4%, interaction/residual 36%]</div>
+
+<p>For the 0&ndash;100 rating, the model accounts for 53% of the spread, the prompt for 8%, the language for about 4%, and 36% is left over. For the yes/no flag, the shares are 57%, 6% and 1%, with 36% left over.</p>
+
+<p>The grey bar is the part that no single choice explains. It holds <em>interactions</em> (the effect of one choice depends on the others) and <em>noise</em>. In this design the noise is relatively small: running the same pipeline three times moves the estimate by only 0.17 standard deviations, against 0.65 when you change the prompt, 0.47 when you change the language and 1.06 when you change the model.</p>
+
+<h2>&ldquo;Taxes&rdquo; is actually three things</h2>
+
+<p>When I split &ldquo;taxes&rdquo; into three components, they stopped moving together.</p>
+
+<div class="chart-slot">[chart: three jumps at the Nativity &mdash; state tribute &minus;1.80 to &minus;0.66, tithes/dues 14 of 18 positive, census barely moves]</div>
+
+<p>State tribute falls at the Nativity in all 18 LLM codings (&minus;1.80 to &minus;0.66 standard deviations, with a 30-chapter window). Tithes and temple dues mostly rise (14 of 18; &minus;0.55 to +0.54). The census barely moves (&minus;0.44 to +0.28). And the word list gets the opposite sign for the first two: it says state tribute rises (+0.43 in English) and tithes fall (&minus;0.51).</p>
+
+<p>A single &ldquo;tax&rdquo; variable was averaging components that go in different directions, which is part of why estimates built on a single &ldquo;tax&rdquo; variable are so unstable. My reading is that the end of the Old Testament narrative is saturated with tribute and levies under Persian rule, so the coders see a fall, while the word list picks up the tax collectors and tribute scattered through the Gospels.</p>
+
+<p>Beyond AI coding, this is a common issue of aggregation hiding heterogeneity, which in this case might be particularly worrysome because we have no clue on what &ldquo;definition of taxes&rdquo; the agent is absorbing when doing the initial qualification.</p>
+
+<h2>The language, same verses, other readers</h2>
+
+<p>Back to translation. In Luke 2, the other famous census in the Bible, the decree says the whole world should be &ldquo;taxed&rdquo;. In Spanish, it is &ldquo;empadronada&rdquo;: registered.</p>
+
+<p>The English-language coders rated that chapter anywhere from 20 to 90 for tax salience. Chapter by chapter, with the same model and prompt, agreement between English and Spanish on the tax rating is a rank correlation of only 0.35 to 0.37 for the smallest model, and 0.58 to 0.78 for the other two. Language barely moves the <em>average</em> estimate, which says nothing about whether individual chapters are coded alike. If your corpus mixes languages (interviews in Spanish and English, say), a difference between groups can come from the coder and not from the world.</p>
+
+<p>Extraction tasks, which feel more objective, are no safer. I asked the models to list the people in each chapter. The same model, <code>gpt-5-mini</code>, finds 13.9 people per chapter with the one-line prompt and 7.1 with the rubric, because the rubric tells it to exclude groups (&ldquo;the Israelites&rdquo;), titles and pronouns. Neither answer is wrong; they measure different things. A regression on &ldquo;number of characters&rdquo; silently uses whichever definition your prompt implied.</p>
+
+<h2>The twist, violence is the easy one</h2>
+
+<p>Taxes turned out to be a modest topic: rare, borderline and mostly zeros. So I added two concepts: <strong>violence</strong>, via the old question of whether the Old Testament is more violent than the New, and an <strong>index of economic activity</strong> built from six dimensions (trade, production, labor, credit and debt, wealth and poverty, state levies). Economists build text indices like this routinely. Every such index is a stack of choices: which dimensions, which weights.</p>
+
+<p>I had a hypothesis, and I will confess it: the more abstract and contested the concept, the more fragile the result. Taxes, concrete and word-listable, should be the safe one.</p>
+
+<p>The data said the opposite.</p>
+
+<div class="chart-slot">[chart: violence jump at the Nativity &mdash; all 18 codings agree the Old Testament is more violent, by 0.35 to 0.70 SD, all significant]</div>
+
+<p>Each row is a coding and the dot is how much more violent Old Testament chapters are than New Testament ones, in standard deviations. All 18 codings agree on the sign, and so does the word list; all 18 are significant.</p>
+
+<p>The size runs from 0.35 to 0.70, a factor of two, and it follows the model. The sign of the finding is robust and its magnitude is not.</p>
+
+<div class="chart-slot">[chart: chapter-level agreement across codings &mdash; violence median 0.76, economic index 0.69, taxes median 0.43]</div>
+
+<p>Each dot compares two of the 18 codings on whether they agree about <em>which chapters</em> contain the concept (1 means an identical ranking). Codings agree most on violence (median 0.76), then on the economic index (0.69), and least on <strong>taxes (0.43)</strong>, where some pairs of codings barely agree (0.14).</p>
+
+<p>One can conjecture that what matters is the size of the real difference relative to the disagreement among coders. The Old and New Testaments differ a lot in violence (0.35 to 0.70 standard deviations, depending on the coder), so any reasonable coder finds it. The tax difference is small, the concept is rare and borderline (is a tithe a tax?), and so the coding decides which side of zero you land on.</p>
+
+<p>This is more worrisome than reassuring. The more modest the effect, the more the coder decides. The economic index shows the same thing in a different way: in the earlier difference-in-differences version, all 18 LLM codings said activity rises late in New Testament books while the word list said it falls. Building the index three different ways (equal weights, first principal component, a narrow market-only version) moved the estimate by 0.10 standard deviations on average. Coding the text three different ways moved it by 0.47.</p>
+
+<h2>GABRIEL, beyond <code>rate</code></h2>
+
+<p>GABRIEL (aka. <em>Generalized Attribute Based Ratings Information Extraction Library</em>) is an open-source package released by OpenAI in 2026 (Asirvatham, Mokski and Shleifer, 2026). Its idea is to treat &ldquo;ask the model&rdquo; like any other measurement instrument: you describe an attribute the way you would brief a human coder, and the package takes care of the prompts, the retries and the logs.</p>
+
+<table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>rate</code></td><td>Scores each text from 0 to 100 on an attribute (what I used on every chapter)</td></tr>
+<tr><td><code>rank</code></td><td>Shows the model pairs of texts and asks which has more of the attribute; returns relative scores</td></tr>
+<tr><td><code>classify</code></td><td>Applies one or several labels to each text</td></tr>
+<tr><td><code>extract</code></td><td>Pulls structured facts out of each text: who, what, how much</td></tr>
+<tr><td><code>codify</code></td><td>Returns the passages that match a code</td></tr>
+<tr><td><code>discover</code></td><td>Proposes the features that separate two sets of texts</td></tr>
+<tr><td><code>compare</code>, <code>bucket</code>, <code>debias</code></td><td>Differences between paired texts; a taxonomy of categories from many items; removal of a confounding signal from a measurement</td></tr>
+</table>
+
+<p>It also has cleaning tools (<code>deidentify</code>, <code>merge</code>, <code>deduplicate</code>) and works on images, audio and PDFs. A similar tool is LLooM (Lam et al., 2024), which induces concepts from text.</p>
+
+<p>Why try more than <code>rate</code>? Because a number alone does not say why. The LLM codings said tax talk peaks in Ezra and Nehemiah, just before the Nativity; the word list said it peaks in the Gospels. I could have asked my own prompt to return a quote next to each rating, and that would have worked. GABRIEL packages that idea and a few others in a simpler interface.</p>
+
+<p>I tried them on the 60 chapters around the Nativity (30 before, 30 after), with the same two models.</p>
+
+<p><code>codify</code> showed me the evidence. It is a more thorough version of asking the model for a quote: it splits long texts into chunks and makes a second pass over what is left, to catch passages it missed. Before the Nativity it highlights &ldquo;toll, tribute, and custom&rdquo; (Ezra 4) and &ldquo;the king's tribute&rdquo; (Nehemiah 5). After it, tax collectors (Matthew 5, 9, Mark 2) and the &ldquo;tribute money&rdquo; of Matthew 17. So the LLMs are reading tribute to Persian kings, and the word list is reading publicans. It makes mistakes too, and you can see them: after the Nativity 7 of the 8 flagged chapters were right, before it only 4 of 14 (Esther 8 was flagged for &ldquo;sealed it with the king's ring&rdquo;).</p>
+
+<p><code>discover</code> showed me a confound. I gave it 20 chapters from before the Nativity and 20 from after. It proposes features from the texts and then checks every pair against each other, which is more than a single prompt can do reliably. It found eight features that separate the two sides, and none is about taxes. The strongest are political, legal and administrative conflict (the chapter from before had more of it in 18 of the 20 pairs, and never the reverse) and the speech and teachings of Jesus (the chapter from after had more of it in 17 of the 20 pairs, and never the reverse). So the cutoff I am testing &mdash; one can conjecture based on GABRIEL &mdash; is also a boundary between two kinds of writing: administrative chronicle on one side and the sayings of Jesus on the other. Whatever jump I measure there mixes a change in tax talk with a change in genre.</p>
+
+<p><code>rank</code> showed me its limits. <code>rate</code> asks &ldquo;how much, from 0 to 100?&rdquo;, and it can repeat the question (<code>n_runs=5</code>) and average the answers to smooth out the noise. <code>rank</code> asks something different: &ldquo;which of these two has more?&rdquo;, many times, and it turns the answers into relative scores.</p>
+
+<div class="chart-slot">[chart: rank() vs rate(), 60 chapters around the Nativity &mdash; same top chapters, noisier on the empty ones]</div>
+
+<p>Each dot is a chapter, with <code>rate</code> across and <code>rank</code> up. At the top right are the chapters both agree on (Ezra 4, Nehemiah 5 and 10). The column on the left is the problem: 34 chapters have no tax content, <code>rate</code> gives them about zero, and <code>rank</code> spreads them out anyway, because most of its comparisons between them ended in a tie (&ldquo;insufficient signal&rdquo;). <code>rank</code> works for traits every text has. Taxes, here, is mostly absent.</p>
+
+<p>We have seen that averaging helps fixing noise, but not definition: rewording the attribute moved the answer more than five runs could stabilise it. <code>rank</code> is for dense traits; for a rare concept it spends most of its comparisons on ties. <code>codify</code> is only as good as the model behind it, so audit what it highlights. And the package is built exclusively around OpenAI models, so you are tied with this provider.</p>
+
+<p>GABRIEL does not make the choices for you: you still define the attribute and pick the model. What it does is wrap around many useful functions that otherwise you'll need to define in the prompt or the pipeline, and makes them visible and easy to examine. I would use it next to a hand-written baseline: <code>n_runs</code> for the noise, <code>codify</code> for the evidence, <code>discover</code> for what you did not think to ask.</p>
+
+<p>This was only a first look. We are going to write another article on GABRIEL, with the functions I only listed here.</p>
+
+<h2>Some takeaways</h2>
+
+<p>None of this means LLM coding is useless. It means it is a measurement instrument, so it needs validation, but a different kind than human coding: you can repeat it, vary it and compare it at will. Eight things I would do, in rough order of importance:</p>
+
+<ol>
+<li><strong>Validate against humans before you run the regression.</strong> Hand-code a random sample (a few hundred units is a reasonable start) and report agreement and error types. In this study there is no ground truth, which is exactly why I cannot tell you which of my 18 answers is &ldquo;most accurate&rdquo;.</li>
+<li><strong>Freeze the model, the prompt and the settings before you look at results</strong>, ideally in a pre-registration. Record the model version; providers update models quietly.</li>
+<li><strong>Report every reasonable version of the analysis, not just one.</strong> Run the same regression with every defensible coding (model, prompt, language) and plot all the estimates side by side. This is called a specification curve (Simonsohn, Simmons and Nelson, 2020), in the same spirit as the &ldquo;many analysts&rdquo; study (Silberzahn et al., 2018), in which 29 teams given one dataset reached different conclusions. Vary the analysis choices too (the bandwidth, the window, the placebo test): in my study, which choice mattered most changed when the design changed.</li>
+<li><strong>Compare with a dumb baseline.</strong> A word list or a small human-coded sample. Here the word list and the LLMs disagreed on the <em>sign</em> of the tax jumps. Neither is ground truth, but the disagreement tells you where to look.</li>
+<li><strong>Use models agreement/disagreement!</strong> This one is really important. If several models agree, your result does not hinge on one model's quirks. That is reliability, not proof, because models can share the same blind spots (here, all 18 LLM codings agreed on the sign of the tax jump, and the word list still disagreed). If they disagree, you have found something to investigate.</li>
+<li><strong>Write the prompt like a codebook</strong>, with a definition, an anchored scale, and what to include and exclude. Prefer simple codes (yes/no with a decision rule) to a 0&ndash;100 &ldquo;salience&rdquo; that invites the model to invent a scale. And check that your concept is not plural: &ldquo;taxes&rdquo; was three things.</li>
+<li><strong>Audit across languages, and run more than once.</strong> Keep every raw response with model name, date and settings. A single run is a single draw.</li>
+<li><strong>Size your effect against the spread across codings.</strong> Large differences survived every coding here; small ones did not. And remember the coder's error is not in your standard errors. There is a growing literature on propagating it using a small human-coded sample (prediction-powered inference, Angelopoulos et al., 2023; design-based supervised learning, Egami et al., 2023).</li>
+</ol>
+
+<p>What this study does not show: it uses one corpus; small models chosen for budget; one run per cell for the main grid; prompts written by one person; and a discontinuity design with few effective observations, in which Christ's coming cannot be separated from Rome, genre, author or language.</p>
+
+<p>The explanations I offer for why taxes is fragile and why the coders and the word list disagree are hypotheses I did not test. Larger models may agree with each other more. I would be pleased to find out.</p>
+
+<h2>Further reading</h2>
+
+<p class="muted">Baumann, J., R&ouml;ttger, P., Urman, A., Wendsj&ouml;, A., Plaza-del-Arco, F. M., Gruber, J. B., &amp; Hovy, D. (2025). Large language model hacking: Quantifying the hidden risks of using LLMs for text annotation. arXiv:2509.08825. The closest paper to this article's argument: it replicates 37 annotation tasks from 21 published social science studies and shows how model and prompt choices can flip conclusions.</p>
+<p class="muted">Silberzahn, R., Uhlmann, E. L., Martin, D. P., et al. (2018). Many analysts, one data set: Making transparent how variations in analytic choices affect results. <em>Advances in Methods and Practices in Psychological Science</em>, 1(3), 337&ndash;356. Twenty-nine teams, one dataset, different conclusions.</p>
+<p class="muted">Simonsohn, U., Simmons, J. P., &amp; Nelson, L. D. (2020). Specification curve analysis. <em>Nature Human Behaviour</em>, 4, 1208&ndash;1214. How to show all the defensible analyses at once.</p>
+<p class="muted">Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <em>Proceedings of the National Academy of Sciences</em>, 120(30), e2305016120. The optimistic side of the debate around AI tagging.</p>
+<p class="muted">Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., &amp; Yang, D. (2024). Can large language models transform computational social science? <em>Computational Linguistics</em>, 50(1), 237&ndash;291. A practical guide, with 13 models tested on 25 social science benchmarks.</p>
+<p class="muted">Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., &amp; Zrnic, T. (2023). Prediction-powered inference. <em>Science</em>, 382(6671), 669&ndash;674. How to get valid confidence intervals when most of your labels come from a machine and a few from humans.</p>
+<p class="muted">Egami, N., Hinck, M., Stewart, B. M., &amp; Wei, H. (2023). Using imperfect surrogates for downstream inference: Design-based supervised learning for social science applications of large language models. <em>Advances in Neural Information Processing Systems</em>, 36. The same idea, written for social scientists working with LLM-coded variables.</p>
+<p class="muted">Asirvatham, H., Mokski, E., &amp; Shleifer, A. (2026). GPT as a measurement tool (NBER Working Paper No. 34834). Code: github.com/openai/gabriel. The paper behind GABRIEL, with applications to social media toxicity and school curricula.</p>
+<p class="muted">Gerber, I. (2026). diff-diff: Difference-in-differences causal inference for Python [Computer software]. github.com/igerber/diff-diff. The package used here for the regression discontinuity (it also covers difference-in-differences).</p>
+<p class="muted">Cattaneo, M. D., Idrobo, N., &amp; Titiunik, R. (2020). <em>A practical introduction to regression discontinuity designs: Foundations</em>. Cambridge University Press. A short, practical book on the design used here; a free preprint is at arXiv:1911.09511.</p>
+
+</div>
+
+<footer>
+  <nav>
+    <a href="home-mockup-v8.html">Home</a>
+    <a href="blog-mockup.html">Blog</a>
+    <a href="resources-mockup.html">Resources</a>
+    <a href="about-mockup.html">About</a>
+  </nav>
+</footer>
+
+</body>
+</html>

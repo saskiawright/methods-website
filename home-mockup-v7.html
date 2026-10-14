@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #16151a;
+  --ink: #e9e6e0;
+  --muted: #8d8a92;
+  --rule: #2c2a33;
+  --accent: #e2566b;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  font: 16px/1.7 var(--mono);
+  background: var(--bg); color: var(--ink);
+  max-width: 600px; margin: 0 auto; padding: 3rem 1.25rem 5rem;
+}
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.muted { color: var(--muted); }
+
+/* title row: logo mark + name */
+.title-row { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 0.9rem; }
+.logo-mark {
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0;
+  border: 1.5px solid var(--accent); border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; font-weight: 700; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.site-name a {
+  font-size: 1.9rem; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+}
+.site-name a:hover { color: var(--accent); }
+
+/* nav right under the title */
+nav.tabs {
+  font-size: 0.86rem; font-weight: 600;
+  display: flex; flex-wrap: wrap; gap: 1.4rem;
+  padding: 0.9rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: 0 0 1.5rem;
+}
+nav.tabs a { color: var(--ink); text-decoration: none; }
+nav.tabs a:hover { color: var(--accent); }
+nav.tabs a.current { color: var(--accent); }
+
+.bio { font-size: 0.98rem; margin: 0 0 2.2rem; color: var(--ink); }
+
+h2.mycontent {
+  font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  margin: 0 0 1rem; border: none;
+}
+ul.entries { list-style: none; padding: 0; margin: 0; }
+ul.entries li { padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+ul.entries li:first-child { padding-top: 0; }
+.entry-meta {
+  font-size: 0.78rem; font-weight: 500;
+  display: flex; gap: 0.6rem; align-items: baseline;
+  margin-bottom: 0.25rem; letter-spacing: 0.02em;
+}
+.entry-date { color: var(--accent); }
+.entry-format { color: var(--muted); }
+.entry-title { font-size: 1rem; font-weight: 600; }
+.entry-title a { color: var(--ink); text-decoration: none; }
+.entry-title a:hover { color: var(--accent); }
+.entry-sub { font-size: 0.88rem; font-weight: 400; color: var(--muted); margin: 0.25rem 0 0; }
+
+footer {
+  margin-top: 3.2rem; padding-top: 1.3rem; border-top: 1px solid var(--rule);
+  font-size: 0.8rem; color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-bottom: 1rem; }
+footer nav a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+footer nav a:hover { color: var(--accent); }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="index.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="index.html" class="current">Blog</a>
+  <a href="resources.html">Resources</a>
+  <a href="about.html">About</a>
+</nav>
+
+<p class="bio">A field log from a qualitative research team, kept by Saskia Wright and Daniel Avila Vera, on a study led by Christopher Blattman and Megan Kang.</p>
+
+<h2 class="mycontent">Posts</h2>
+<ul class="entries">
+  <li>
+    <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
+    <div class="entry-title"><a href="#">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
+    <p class="entry-sub">Daniel Avila Vera &mdash; what the model, the prompt, and the language each do to a coding decision, tested on the one corpus with no ground truth left to fight about.</p>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="deidentify.html">How we de-identify</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="cleaning.html">Cleaning transcripts</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="transcription.html">How we transcribe our interviews</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="writing.html">Using AI for writing</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="meetings.html">Feeding the LLM our team meetings</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="rag.html">We built our own RAG</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="data-security.html">Data security</a></div>
+  </li>
+</ul>
+
+<footer>
+  <nav>
+    <a href="index.html">Blog</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+  </nav>
+  <p>Qualitative AI is written by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
+
+</body>
+</html>

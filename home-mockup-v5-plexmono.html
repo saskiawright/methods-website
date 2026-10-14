@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #16151a;
+  --ink: #e9e6e0;
+  --muted: #8d8a92;
+  --rule: #2c2a33;
+  --accent: #e2566b;
+  --card: #1d1c22;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  font: 16px/1.7 var(--mono);
+  background: var(--bg); color: var(--ink);
+  max-width: 600px; margin: 0 auto; padding: 3rem 1.25rem 5rem;
+}
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.muted { color: var(--muted); }
+
+/* 1. name heading, linked to home */
+.site-name { margin: 0 0 1.1rem; }
+.site-name a {
+  font-size: 1.9rem; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+}
+.site-name a:hover { color: var(--accent); }
+
+/* 2. bio paragraph */
+.bio { font-size: 0.98rem; margin: 0 0 1.3rem; color: var(--ink); }
+
+/* 3. row of links */
+.elsewhere {
+  font-size: 0.86rem; font-weight: 600;
+  display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0 0 1.6rem;
+}
+.elsewhere a { color: var(--accent); text-decoration: none; }
+.elsewhere a:hover { text-decoration: underline; }
+
+/* flat nav list, repeated in footer */
+nav.tabs {
+  font-size: 0.86rem; font-weight: 600;
+  display: flex; flex-wrap: wrap; gap: 1.3rem;
+  padding: 0.9rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: 0 0 1.8rem;
+}
+nav.tabs a { color: var(--ink); text-decoration: none; }
+nav.tabs a:hover { color: var(--accent); }
+nav.tabs a.current { color: var(--accent); }
+
+/* 4. search box */
+.search { display: flex; gap: 0.5rem; max-width: 360px; margin: 0 0 1.7rem; }
+.search input {
+  flex: 1; font-family: var(--mono); font-size: 0.86rem;
+  padding: 0.5rem 0.75rem; border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--card); color: var(--ink);
+}
+.search button {
+  font-family: var(--mono); font-size: 0.84rem; font-weight: 600; padding: 0.5rem 1rem;
+  border: 1px solid var(--rule); border-radius: 3px; background: transparent; color: var(--muted); cursor: pointer;
+}
+
+/* 5. promo line */
+.promo {
+  font-size: 0.88rem; padding: 0.9rem 1.1rem;
+  border: 1px solid var(--rule); border-radius: 6px; margin: 0 0 1.7rem; color: var(--muted);
+}
+.promo a { font-weight: 600; }
+
+/* 6. newsletter signup */
+.signup { margin: 0 0 2rem; }
+.signup p { font-size: 0.84rem; color: var(--muted); margin: 0 0 0.6rem; }
+.signup form { display: flex; gap: 0.5rem; max-width: 360px; }
+.signup input {
+  flex: 1; font-family: var(--mono); font-size: 0.84rem;
+  padding: 0.55rem 0.7rem; border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--card); color: var(--ink);
+}
+.signup button {
+  font-family: var(--mono); font-size: 0.84rem; font-weight: 600; padding: 0.55rem 1rem;
+  border: 1px solid var(--accent); border-radius: 3px; background: transparent; color: var(--accent); cursor: pointer;
+}
+.signup button:hover { background: var(--accent); color: var(--bg); }
+
+/* 7. "last thing I did" */
+.last-thing { font-size: 0.88rem; margin: 0 0 2.2rem; }
+.last-thing a { font-weight: 600; }
+
+/* 8. content list */
+h2.mycontent {
+  font-size: 0.86rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  margin: 0 0 0.3rem; border: none;
+}
+.mycontent-desc { font-size: 0.86rem; color: var(--muted); margin: 0 0 1.4rem; }
+
+ul.entries { list-style: none; padding: 0; margin: 0; }
+ul.entries li { padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+ul.entries li:first-child { padding-top: 0; }
+.entry-date {
+  font-size: 0.78rem; color: var(--accent); font-weight: 500;
+  display: block; margin-bottom: 0.2rem; letter-spacing: 0.02em;
+}
+.entry-title { font-size: 1rem; font-weight: 600; }
+.entry-title a { color: var(--ink); text-decoration: none; }
+.entry-title a:hover { color: var(--accent); }
+.entry-sub { font-size: 0.88rem; font-weight: 400; color: var(--muted); margin: 0.25rem 0 0; }
+
+/* 9. footer */
+footer {
+  margin-top: 3.2rem; padding-top: 1.3rem; border-top: 1px solid var(--rule);
+  font-size: 0.8rem; color: var(--muted);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-bottom: 1rem; }
+footer nav a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+footer nav a:hover { color: var(--accent); }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<p class="site-name"><a href="#">Qualitative AI</a></p>
+
+<p class="bio">A field log kept by Saskia Wright, a research professional at the University of Chicago, on using AI for a qualitative study of former Chicago gang members &mdash; written alongside Christopher Blattman and Megan Kang.</p>
+
+<div class="elsewhere">
+  <a href="#">About the study</a>
+  <a href="#">Chris Blattman</a>
+  <a href="#">Megan Kang</a>
+  <a href="#">GitHub</a>
+</div>
+
+<nav class="tabs">
+  <a href="#" class="current">Home</a>
+  <a href="#">Essays</a>
+  <a href="#">Notes</a>
+  <a href="#">About</a>
+</nav>
+
+<div class="search">
+  <input type="text" placeholder="Search the field log&hellip;" aria-label="Search">
+  <button type="button">Go</button>
+</div>
+
+<p class="promo">New here? Start with <a href="#">the reading order</a> &mdash; the five posts that explain what this project actually is.</p>
+
+<div class="signup">
+  <p>Email when there's a new post. No more than monthly.</p>
+  <form>
+    <input type="email" placeholder="you@domain.com" aria-label="Email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+
+<p class="last-thing">Last thing I did: <a href="#">the de-identification script, Oct 11</a>.</p>
+
+<h2 class="mycontent">The field log</h2>
+<p class="mycontent-desc">Essays and short notes, mixed together, newest first.</p>
+<ul class="entries">
+  <li>
+    <span class="entry-date">OCT 2026</span>
+    <div class="entry-title"><a href="deidentify.html">When the redaction tool can't tell a person from a bird</a></div>
+    <p class="entry-sub">Standard name-detection fails on this material. What breaks, and what we do instead.</p>
+  </li>
+  <li>
+    <span class="entry-date">OCT 2026</span>
+    <div class="entry-title"><a href="obsidian.html">Obsidian as a research environment</a></div>
+  </li>
+  <li>
+    <span class="entry-date">SEP 2026</span>
+    <div class="entry-title"><a href="cleaning.html">The filler remover has a race problem</a></div>
+    <p class="entry-sub">The naive way to clean a transcript quietly harms the data in a race-correlated, invisible way.</p>
+  </li>
+  <li>
+    <span class="entry-date">SEP 2026</span>
+    <div class="entry-title"><a href="skills.html">AI skills</a></div>
+  </li>
+  <li>
+    <span class="entry-date">AUG 2026</span>
+    <div class="entry-title"><a href="rag.html">We built our own RAG</a></div>
+    <p class="entry-sub">Why an off-the-shelf chatbot wasn't enough for a closed, sensitive corpus.</p>
+  </li>
+  <li>
+    <span class="entry-date">AUG 2026</span>
+    <div class="entry-title"><a href="data-security.html">What can't go to the cloud</a></div>
+  </li>
+  <li>
+    <span class="entry-date">JUL 2026</span>
+    <div class="entry-title"><a href="transcription.html">How we transcribe our interviews</a></div>
+    <p class="entry-sub">The best tool is the one you're actually allowed to use. Local, offline, slower on purpose.</p>
+  </li>
+  <li>
+    <span class="entry-date">JUL 2026</span>
+    <div class="entry-title"><a href="workflows.html">AI workflows</a></div>
+  </li>
+</ul>
+
+<footer>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Essays</a>
+    <a href="#">Notes</a>
+    <a href="#">About</a>
+  </nav>
+  <p>Qualitative AI is written by Saskia Wright. The principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University).</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We built our own RAG — Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="home-mockup-v8.html">Home</a>
+  <a href="blog-mockup.html" class="current">Blog</a>
+  <a href="resources-mockup.html">Resources</a>
+  <a href="about-mockup.html">About</a>
+</nav>
+
+<a class="back-link" href="blog-mockup.html">&larr; All posts</a>
+
+<header class="post-header">
+  <h1 class="post-title">We built our own RAG</h1>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+</header>
+
+<div class="post-body">
+<p>When an LLM answers, it is drawing on its memory of a huge amount of text, everything it was trained on. Some tools also let it search the web first, which widens where the answer can come from even further. That is what makes it powerful, and for research it is also the problem, because you can never be sure an answer came from your own sources rather than from somewhere else. A RAG is the opposite: you give it a small, defined set of sources, it can only answer from those, and it shows you the exact place each part of the answer came from.</p>
+
+<p>You also cannot tell, with an LLM, whether it has repeated what a source actually said or quietly reworded it. A RAG hands you back the exact words it found.</p>
+
+<p>We were doing data work, and we needed to ask our questions of the specific interviews we had collected, so we needed a RAG. Those interviews are our data, and any answer about them has to come from what was actually said in them. As with everything an LLM reads, the versions we use are de-identified first.</p>
+
+<p>We were using NotebookLM, but it was not rigorous enough. Once it found a couple of sources that answered a question, it would stop there and never work through the rest of the corpus, where there were often more relevant sources. We also could not feed it as many of our interviews as we wanted, or tell it how many answers to return or how much relevance should count.</p>
+
+<p>And so we built our own.</p>
+</div>
+
+<footer>
+  <nav>
+    <a href="home-mockup-v8.html">Home</a>
+    <a href="blog-mockup.html">Blog</a>
+    <a href="resources-mockup.html">Resources</a>
+    <a href="about-mockup.html">About</a>
+  </nav>
+</footer>
+
+</body>
+</html>

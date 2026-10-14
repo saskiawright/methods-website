@@ -1,0 +1,31 @@
+.back-link { font-size: 0.84rem; margin: 0 0 1.8rem; display: inline-block; }
+
+.post-header { margin: 0 0 2.2rem; }
+.post-title { font-size: 1.55rem; font-weight: 700; line-height: 1.25; color: var(--ink-strong); margin: 0 0 0.6rem; }
+.post-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 0.7rem; align-items: baseline; flex-wrap: wrap; }
+.post-meta .post-format { color: var(--accent); }
+.post-deck { font-size: 1rem; color: var(--muted); margin: 0.8rem 0 0; font-style: italic; }
+
+.post-body p { font-size: 1rem; line-height: 1.75; margin: 0 0 1.3rem; }
+.post-body h2 { font-size: 1.12rem; color: var(--ink-strong); margin: 2rem 0 0.9rem; }
+.post-body ol, .post-body ul { margin: 0 0 1.3rem; padding-left: 1.3rem; }
+.post-body li { margin: 0.4rem 0; line-height: 1.6; }
+.post-body code {
+  font-family: var(--mono); font-size: 0.88em; background: var(--card);
+  padding: 0.1rem 0.35rem; border-radius: 3px; color: var(--ink-strong);
+}
+.post-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.88rem; }
+.post-body th, .post-body td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.post-body th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.chart-slot {
+  border: 1px dashed var(--rule); border-radius: 6px; padding: 1.4rem;
+  margin: 0 0 1.5rem; color: var(--muted); font-size: 0.86rem; text-align: center;
+}
+
+.pdf-note {
+  margin: 2.2rem 0 0; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: 6px;
+  font-size: 0.9rem; color: var(--muted);
+}
+
+.draft-note { color: var(--muted); font-style: italic; }

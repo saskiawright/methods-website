@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data security — Qualitative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="home-mockup-v8.html">Home</a>
+  <a href="blog-mockup.html" class="current">Blog</a>
+  <a href="resources-mockup.html">Resources</a>
+  <a href="about-mockup.html">About</a>
+</nav>
+
+<a class="back-link" href="blog-mockup.html">&larr; All posts</a>
+
+<header class="post-header">
+  <h1 class="post-title">Data security</h1>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+</header>
+
+<div class="post-body">
+<p>There are a lot of concerns about using AI on a qualitative research project. I think about the risk that AI may affect the integrity of our data, or hinder our ability to analyze it rigorously by pushing us in certain directions. But at the most basic level, I worry about data security. I need to make sure that my exploration with AI does not inhibit my ability to promise our interview subjects that their personal information stays safe.</p>
+
+<p>These are our best practices so far.</p>
+
+<p>Any identified data stays within local or safe storage. This means it is either on my physical hard drive, or in storage approved by our university for sensitive research data. I don't allow LLMs to read this data. When I want to modify the data, I run local Python scripts on it, though I do use LLMs to build those scripts in the first place.</p>
+
+<p>Before any of the interview data is read by an LLM, it is de-identified, using <a href="deidentify.html">the process explained in this post</a>. This separates my tasks in two: local tasks and LLM tasks.</p>
+
+<p>Another route one can take is using LLMs that function locally, for example Llama, Mistral, Qwen, Gemma, or DeepSeek. These run fully offline, so the data never leaves the computer either. A third option is having a zero-retention agreement with a company, usually only available on enterprise plans: the data is not local, but the company never retains it.</p>
+</div>
+
+<footer>
+  <nav>
+    <a href="home-mockup-v8.html">Home</a>
+    <a href="blog-mockup.html">Blog</a>
+    <a href="resources-mockup.html">Resources</a>
+    <a href="about-mockup.html">About</a>
+  </nav>
+</footer>
+
+</body>
+</html>
