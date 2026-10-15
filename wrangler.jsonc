@@ -1,0 +1,9 @@
+{
+  // Cloudflare deploy config for the methods-website scratch pad.
+  // Static HTML site: no server code, just serve the files in this folder.
+  "name": "methods-website",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "."
+  }
+}
