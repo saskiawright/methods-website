@@ -4,38 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qualitative AI</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<h1>Qualitative AI</h1>
-<p class="muted">A field log from a qualitative research team.</p>
 
-<h2>Resources</h2>
-<ul class="posts">
-  <li><a href="reading.html">Sources and papers to read</a></li>
-  <li><a href="skills.html">AI skills</a></li>
-  <li><a href="workflows.html">AI workflows</a></li>
+<div class="title-row">
+  <div class="logo-mark">QA</div>
+  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+</div>
+
+<nav class="tabs">
+  <a href="home-mockup-v8.html" class="current">Home</a>
+  <a href="blog-mockup.html">Blog</a>
+  <a href="resources-mockup.html">Resources</a>
+  <a href="about-mockup.html">About</a>
+</nav>
+
+<p class="bio">A field log from a qualitative research team, kept by Saskia Wright and Daniel Avila Vera, on a study led by Christopher Blattman and Megan Kang.</p>
+
+<h2 class="mycontent">Posts</h2>
+<ul class="entries">
+  <li>
+    <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
+    <div class="entry-title"><a href="bible.html">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
+    <p class="entry-sub">Daniel Avila Vera &mdash; what the model, the prompt, and the language each do to a coding decision, tested on the one corpus with no ground truth left to fight about.</p>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="deidentify.html">How we de-identify</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="cleaning.html">Cleaning transcripts</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="transcription.html">How we transcribe our interviews</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="writing.html">Using AI for writing</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="rag.html">We built our own RAG</a></div>
+  </li>
+  <li>
+    <div class="entry-meta"><span class="entry-date">JUL 2026</span><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title"><a href="data-security.html">Data security</a></div>
+  </li>
+  <li class="pending">
+    <div class="entry-meta"><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title">Feeding the LLM our team meetings <span class="pending-label">(to be completed)</span></div>
+  </li>
+  <li class="pending">
+    <div class="entry-meta"><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title">Obsidian as a research environment <span class="pending-label">(to be completed)</span></div>
+  </li>
+  <li class="pending">
+    <div class="entry-meta"><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title">Our fieldwork tracker <span class="pending-label">(to be completed)</span></div>
+  </li>
+  <li class="pending">
+    <div class="entry-meta"><span class="entry-format">HOW-TO</span></div>
+    <div class="entry-title">Coding interviews <span class="pending-label">(to be completed)</span></div>
+  </li>
 </ul>
 
-<h2>Data collection</h2>
-<ul class="posts">
-  <li><a href="data-security.html">Data security</a></li>
-  <li><a href="transcription.html">How we transcribe our interviews</a></li>
-  <li><a href="cleaning.html">Cleaning transcripts</a></li>
-  <li><a href="deidentify.html">How we de-identify</a></li>
-  <li><a href="tracker.html">Our fieldwork tracker</a> <span class="muted">(coming)</span></li>
-</ul>
+<footer>
+  <nav>
+    <a href="home-mockup-v8.html">Home</a>
+    <a href="blog-mockup.html">Blog</a>
+    <a href="resources-mockup.html">Resources</a>
+    <a href="about-mockup.html">About</a>
+  </nav>
+  <p>Qualitative AI is written by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
 
-<h2>Data analysis</h2>
-<ul class="posts">
-  <li><a href="rag.html">We built our own RAG</a></li>
-  <li><a href="writing.html">Using AI for writing</a></li>
-  <li><a href="meetings.html">Feeding the LLM our team meetings</a> <span class="muted">(coming)</span></li>
-  <li><a href="coding.html">Coding interviews</a> <span class="muted">(coming)</span></li>
-  <li><a href="obsidian.html">Obsidian as a research environment</a> <span class="muted">(coming)</span></li>
-</ul>
-
-<hr>
-<p class="muted">Qualitative AI is written by Saskia Wright, a research assistant at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht, Daniel Avila Vera, and Maksym Kutsenko.</p>
 </body>
 </html>
