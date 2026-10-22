@@ -3,3 +3,21 @@
 node_modules
 wrangler.jsonc
 .assetsignore
+# drafts and orphans: kept in the repo, excluded from the deployed site
+home-mockup.html
+home-mockup-v2.html
+home-mockup-v3.html
+home-mockup-v4-nicole-clone.html
+home-mockup-v5-plexmono.html
+home-mockup-v6.html
+home-mockup-v7.html
+home-mockup-v8.html
+blog-mockup.html
+resources-mockup.html
+obsidian.html
+tracker.html
+meetings.html
+.claude
+.wrangler
+workflows.html
+reading.html

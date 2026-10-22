@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How we de-identify — Qualitative AI</title>
+<title>How we de-identify — AI Qualitatively</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,41 +12,68 @@
 </head>
 <body>
 
+<div class="layout">
+
+<aside class="sidebar">
+  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h2>
+  <ul class="pages">
+    <li><a href="transcription.html">Transcribing our interviews</a></li>
+    <li><a href="cleaning.html">Cleaning transcripts</a></li>
+    <li><a href="deidentify.html" class="current">How we de-identify</a></li>
+  </ul>
+  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h2>
+  <ul class="pages">
+    <li><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
+    <li><a href="rag.html">We built our own RAG</a></li>
+    <li><a href="data-security.html">Data security</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+
 <div class="title-row">
-  <div class="logo-mark">QA</div>
-  <p class="site-name"><a href="home-mockup-v8.html">Qualitative AI</a></p>
+  <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+  <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
 </div>
 
 <nav class="tabs">
-  <a href="home-mockup-v8.html">Home</a>
-  <a href="blog-mockup.html" class="current">Blog</a>
-  <a href="resources-mockup.html">Resources</a>
-  <a href="about-mockup.html">About</a>
+  <a href="index.html">Home</a>
+  <a href="tools.html">Tools</a>
+  <a href="team.html">Team</a>
+  <a href="blog.html">Blog</a>
 </nav>
 
-<a class="back-link" href="blog-mockup.html">&larr; All posts</a>
 
 <header class="post-header">
   <h1 class="post-title">How we de-identify</h1>
-  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>OCT 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
 </header>
 
 <div class="post-body">
-<p>Done by hand, de-identifying transcripts is slow and tedious. We wanted to speed it up, but also to make sure none of the data was handed to an LLM or any other software that is not secure. So we wrote a Python script that runs locally.</p>
+<p>Done by hand, de-identifying transcripts is slow and tedious. We wanted to speed it up, while making sure that none of our sensitive data was handed to an LLM. So we wrote a Python script that runs locally.</p>
 
-<p>The heart of it is a spreadsheet we built, with every real name, every nickname, and any shortened form paired to a pseudonym. The script goes through each transcript and replaces the real names with their pseudonyms. We also gave it a list of the gangs and public figures who come up, so it leaves those names alone, since they are not the people whose identities we are protecting.</p>
+<p>At the heart of it is a spreadsheet we built, with every real name and nickname paired to a pseudonym. Choosing a pseudonym for every named subject would allow us to follow this person throughout the interview corpus while keeping their identity safe. The script goes through every transcript and replaces the real names with their pseudonyms. We also gave it a list of public figures who come up in our corpus, so it leaves those names alone, since those people do not need their identities protected.
 
-<p>After that, a second step checks our work and suggests any names we might have missed. We run a tool called Presidio, which is open source and finds personal information in text using a name-recognition model. We downloaded it and run it on our own machine, so the information that runs through it stays local. It reads back over the transcript and points us to any name it thinks we have missed, ignoring the pseudonyms we already put in and the public figures and gangs on our list.</p>
+<figure class="shot">
+<img src="assets/deid-crosswalk.png" alt="The crosswalk spreadsheet, pairing real names to pseudonyms with an action column">
+<figcaption>The crosswalk. The green rows are deliberately not replaced: a public figure, a gang name, and a street, because gang names are the subject of the research and the scope is people and groups rather than places. The amber row is a name nobody has resolved yet, left unassigned with a reason rather than guessed at. Every name here is invented.</figcaption>
+</figure></p>
+
+<p>After that, a second step checks our work and suggests any names we might have missed. We run a tool called Presidio, which is open source and finds personal information in text using a name-recognition model. We downloaded it and run it on our own machine, so the information that runs through it stays local. It reads back over the transcript and points us to any name it thinks we have missed, ignoring the pseudonyms we already put in and the public figures on our list.</p>
 
 <p>At the end, a person read the whole transcript to be sure it was fully de-identified. The script does not replace that check. It just makes the process much quicker.</p>
 </div>
 
+</div><!-- /main -->
+
+</div><!-- /layout -->
+
 <footer>
   <nav>
-    <a href="home-mockup-v8.html">Home</a>
-    <a href="blog-mockup.html">Blog</a>
-    <a href="resources-mockup.html">Resources</a>
-    <a href="about-mockup.html">About</a>
+    <a href="index.html">Home</a>
+    <a href="tools.html">Tools</a>
+    <a href="team.html">Team</a>
+    <a href="blog.html">Blog</a>
   </nav>
 </footer>
 
