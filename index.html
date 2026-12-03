@@ -9,142 +9,47 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
-<style>
-/* home page layout; shared header, drawer and footer live in theme.css */
-
-
-
-
-.intro { font-size: 1.05rem; line-height: 1.7; margin: 0 0 2rem; max-width: 640px; }
-
-/* surfaces */
-.panel { background: var(--panel-lo); border: 1px solid var(--border); border-radius: 14px; padding: 1.7rem 1.9rem; margin: 0 0 2.2rem; scroll-margin-top: 1.5rem; }
-.panel.primary { background: linear-gradient(180deg, var(--panel-hi) 0%, var(--panel-lo) 100%); box-shadow: var(--shadow); }
-.panel h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-strong); margin: 0 0 1.5rem; }
-
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
-.cols h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 1rem; color: var(--label); }
-.cols h3 svg, .duo h3 svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; color: var(--label); }
-
-/* essentials: two tinted cards, side by side */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 0 0 2.2rem; scroll-margin-top: 1.5rem; }
-.duo .card { border-radius: 14px; padding: 1.6rem 1.8rem 1.7rem; }
-.duo .card.a, .duo .card.b { background: color-mix(in srgb, var(--accent) 5%, var(--panel-lo)); border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border)); }
-.duo h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-strong); margin: 0 0 1.2rem; }
-
-ol.steps { list-style: none; padding: 0; margin: 0; }
-ol.steps li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; padding: 0.65rem 0; border-top: 1px solid var(--rule); }
-ol.steps li:first-child { border-top: 0; padding-top: 0; }
-ol.steps li:last-child { padding-bottom: 0; }
-ol.steps.plain li { grid-template-columns: 1fr; }
-.duo ol.steps li { border-top-color: color-mix(in srgb, var(--accent) 16%, var(--rule)); }
-ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-ol.steps a, ol.steps .item { font-size: 0.95rem; font-weight: 500; color: var(--ink-strong); }
-ol.steps a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-ol.steps a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-ol.steps .item { font-weight: 400; color: var(--ink); }
-
-.entry-sub { max-width: 68ch; }
-.more { display: inline-block; margin-top: 0.4rem; font-size: 0.86rem; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
-.more:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-
-
-@media (max-width: 780px) { .cols, .duo { grid-template-columns: 1fr; gap: 1.4rem; } }
-</style>
+<link rel="stylesheet" href="design.css">
 </head>
 <body>
 
+<header class="mast wrap"><h1><a class="mast-name" href="index.html"><span class="mark">A<i>i</i>Q</span>AI Qualitatively</a></h1><p class="mast-tag">A field log from a qualitative research team</p></header>
+<nav class="nav" aria-label="Site"><div class="wrap"><a href="index.html#workflows">Key workflows</a><a href="blog.html">Posts</a><a href="resources.html">Resources</a><a href="about.html">About</a><a class="cta" href="index.html#subscribe">Subscribe</a><span class="nav-icos"><a class="nav-ico" href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a class="nav-ico" href="https://x.com/aiqualitatively" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a></span></div></nav>
 
-<div class="scrim" id="scrim"></div>
-<nav class="drawer" id="drawer" aria-label="Site menu">
-  <button class="close" id="close" type="button">&larr; Close</button>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#workflows">Workflows</a></li>
-    <li><a href="index.html#essentials">Other essentials</a></li>
-    <li><a href="resources.html">Resources</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="blog.html">Posts</a></li>
-  </ul>
-</nav>
+<div class="wrap"><p class="lede">We are a qualitative research team experimenting with how to use AI in our work. Each page takes one step of an interview project and shows what we tried, what worked and what did not. We are sharing what we are learning, and we want to learn from others.</p></div>
 
-<div class="topbar">
-  <button class="menu-btn" id="open" type="button" aria-controls="drawer">Menu</button>
-  <div class="brand">
-    <div class="title-row">
-      <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
-      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
-    </div>
-    <span class="tagline">A field log from a qualitative research team</span>
-  </div>
-</div>
-
-
-<div id="top">
-
-<p class="intro">We are a qualitative research team experimenting with how to use AI in our work. This site is for researchers who want to do the same. Each page takes one step of an interview project and shows what we tried, what worked and what did not. We are sharing what we are learning, and we want to learn from others.</p>
-
-<section class="panel primary" id="workflows">
-  <h2>Key workflows</h2>
-  <div class="cols">
-    <div>
-      <h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Data collection</h3>
-      <ol class="steps">
-        <li><span class="n">01</span><a href="transcription.html">Transcribing interviews</a></li>
-        <li><span class="n">02</span><a href="cleaning.html">Cleaning transcripts</a></li>
-        <li><span class="n">03</span><a href="deidentify.html">De-identifying data</a></li>
-      </ol>
-    </div>
-    <div>
-      <h3><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Analysis</h3>
-      <ol class="steps">
-        <li><span class="n">04</span><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
-        <li><span class="n">05</span><a href="rag.html">Managing large amounts of data</a></li>
-        <li><span class="n">06</span><a href="data-security.html">Data security</a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="duo" id="essentials">
-  <div class="card a">
-    <h3><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.6 5.4L10.6 8l-4 2.6z" fill="currentColor"/></svg>Essentials for new AI users</h3>
-    <ol class="steps plain">
-      <li><a href="https://claudeblattman.com" target="_blank" rel="noopener">A beginner's guide to agentic AI, on Claude Blattman</a></li>
-      <li><span class="item">Qualitative coding software</span></li>
-      <li><span class="item">NotebookLM</span></li>
-    </ol>
-  </div>
-  <div class="card b">
-    <h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Next steps for advanced users</h3>
-    <ol class="steps plain">
-      <li><span class="item">Obsidian</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="panel" id="blog">
-  <h2>Posts</h2>
-  <ul class="entries">
-    <li>
-      <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
-      <div class="entry-title"><a href="bible.html">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
-      <p class="entry-sub">Daniel &Aacute;vila Vera &middot; The same Bible chapters rated for tax talk eighteen different ways, changing only the model, the prompt and the language.</p>
-    </li>
-  </ul>
-  <a class="more" href="blog.html">All posts &rarr;</a>
-</section>
-
-</div><!-- /top -->
+<main class="wrap home">
+<section class="sec" id="workflows"><div class="sec-h"><h2>Key workflows: an interview project in six steps</h2><span>Read in order, or jump to the step you need</span></div>
+<div class="cards">
+<a class="card" href="transcription.html"><div class="th"><svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="35.0" width="4" height="10" rx="2"/><rect x="14" y="29.0" width="4" height="22" rx="2"/><rect x="22" y="22.0" width="4" height="36" rx="2"/><rect x="30" y="31.0" width="4" height="18" rx="2"/><rect x="38" y="15.0" width="4" height="50" rx="2"/><rect x="46" y="8.0" width="4" height="64" rx="2"/><rect x="54" y="25.0" width="4" height="30" rx="2"/><rect x="62" y="18.0" width="4" height="44" rx="2"/><rect x="70" y="30.0" width="4" height="20" rx="2"/><rect x="78" y="11.0" width="4" height="58" rx="2"/><rect x="86" y="5.0" width="4" height="70" rx="2"/><rect x="94" y="23.0" width="4" height="34" rx="2"/><rect x="102" y="32.0" width="4" height="16" rx="2"/><rect x="110" y="16.0" width="4" height="48" rx="2"/><rect x="118" y="10.0" width="4" height="60" rx="2"/><rect x="126" y="27.0" width="4" height="26" rx="2"/><rect x="134" y="20.0" width="4" height="40" rx="2"/><rect x="142" y="33.0" width="4" height="14" rx="2"/><rect x="150" y="14.0" width="4" height="52" rx="2"/><rect x="158" y="26.0" width="4" height="28" rx="2"/><rect x="166" y="9.0" width="4" height="62" rx="2"/><rect x="174" y="30.0" width="4" height="20" rx="2"/><rect x="182" y="22.0" width="4" height="36" rx="2"/><rect x="190" y="34.0" width="4" height="12" rx="2"/></svg></div><div class="tx"><span class="tag">Step 01 &middot; Data collection</span><h3>Transcribing interviews</h3><p>We tested Zoom, AWS and Granola against transcripts we made by hand.</p></div></a>
+<a class="card" href="cleaning.html"><div class="th"><img src="assets/cleaning-tracked-changes.png" alt="" loading="lazy"></div><div class="tx"><span class="tag">Step 02 &middot; Data collection</span><h3>Cleaning transcripts</h3><p>A program cleans the sensitive transcripts. An AI suggests changes on the rest, and we accept or decline them.</p></div></a>
+<a class="card" href="deidentify.html"><div class="th"><img src="assets/deid-crosswalk.png" alt="" loading="lazy"></div><div class="tx"><span class="tag">Step 03 &middot; Data collection</span><h3>De-identifying data</h3><p>A spreadsheet of pseudonyms, a program that swaps the names, and a person who still reads every transcript.</p></div></a>
+<a class="card" href="coding.html"><div class="th"><img src="assets/vault-interview-note.png" alt="" loading="lazy"></div><div class="tx"><span class="tag">Step 04 &middot; Analysis</span><h3>Coding interviews &amp; Obsidian</h3><p>Why we built our own coding tool in Obsidian, and how the AI proposes codes that we approve or decline.</p></div></a>
+<a class="card" href="rag.html"><div class="th"><img src="assets/rag-synthesis.png" alt="" loading="lazy"></div><div class="tx"><span class="tag">Step 05 &middot; Analysis</span><h3>Managing large amounts of data</h3><p>Where NotebookLM fell short, and the RAG we built to answer only from our own interviews.</p></div></a>
+<a class="card" href="data-security.html"><div class="th"><img src="assets/data-flow-security-map.svg" alt="" loading="lazy"></div><div class="tx"><span class="tag">Step 06 &middot; Analysis</span><h3>Data security</h3><p>What an AI is allowed to read, and what never leaves our own computers.</p></div></a>
+</div></section>
+<a class="latest" href="bible.html"><span class="tag">Latest post</span><b>Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</b><small>Daniel &Aacute;vila Vera &middot; Oct 2026</small><i>&rarr;</i></a>
+<section class="band" id="subscribe"><div><h2>Weekly roundup</h2><p>What we read and tried this week on AI and qualitative research, in one email.</p></div><span class="acts"><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/aiqualitatively" method="post" target="_blank"><input type="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="pill" type="submit">Subscribe</button></form><a class="ico" href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a class="ico" href="https://x.com/aiqualitatively" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a></span></section>
+<section class="sec" id="essentials"><div class="sec-h"><h2>Resources</h2><span class="car-nav"><button type="button" id="car-prev" aria-label="Back">&larr;</button><button type="button" id="car-next" aria-label="Next">&rarr;</button></span></div>
+<div class="car" id="car">
+<a class="post-card res-card" href="resources.html#new-to-ai"><div class="pc-img"><img src="assets/res-new-to-ai.svg" alt="" loading="lazy"></div><h3>New to AI? Start here</h3><span class="pc-date">3 resources</span></a>
+<a class="post-card res-card" href="resources.html#debate"><div class="pc-img"><img src="assets/res-debate.jpg" alt="" loading="lazy" style="object-position:50% 62%"></div><h3>Should qualitative researchers use AI at all?</h3><span class="pc-date">4 resources</span></a>
+<a class="post-card res-card" href="resources.html#coding"><div class="pc-img"><img src="assets/res-coding.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><h3>Coding and thematic analysis with an LLM</h3><span class="pc-date">2 resources</span></a>
+<a class="post-card res-card" href="resources.html#follow"><div class="pc-img"><img src="assets/res-follow.jpg" alt="" loading="lazy" style="object-position:50% 22%"></div><h3>Sites and newsletters to follow</h3><span class="pc-date">3 resources</span></a>
+</div></section>
+</main>
 
 <footer>
-  <p>This site is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
-  <p style="margin-top:0.6rem"><a href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener">Star this site on GitHub</a></p>
+  <p>This site is kept by Saskia Wright and Daniel &Aacute;vila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+  <p><a href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener">Star this site on GitHub</a></p>
 </footer>
 
+<script>(function(){var c=document.getElementById('car');if(!c)return;
+function go(d){var w=c.querySelector('.res-card').getBoundingClientRect().width+32;c.scrollBy({left:d*w,behavior:'smooth'});}
+document.getElementById('car-prev').addEventListener('click',function(){go(-1);});
+document.getElementById('car-next').addEventListener('click',function(){go(1);});})();</script>
 <script src="site.js"></script>
 
 </body>

@@ -9,35 +9,15 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="design.css">
 </head>
 <body>
 
-<div class="scrim" id="scrim"></div>
-<nav class="drawer" id="drawer" aria-label="Site menu">
-  <button class="close" id="close" type="button">&larr; Close</button>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#workflows">Workflows</a></li>
-    <li><a href="index.html#essentials">Other essentials</a></li>
-    <li><a href="resources.html">Resources</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="blog.html">Posts</a></li>
-  </ul>
-</nav>
-
-<div class="topbar">
-  <button class="menu-btn" id="open" type="button" aria-controls="drawer">Menu</button>
-  <div class="brand">
-    <div class="title-row">
-      <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
-      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
-    </div>
-    <span class="tagline">A field log from a qualitative research team</span>
-  </div>
-</div>
+<header class="mast wrap"><p class="mast-h"><a class="mast-name" href="index.html"><span class="mark">A<i>i</i>Q</span>AI Qualitatively</a></p><p class="mast-tag">A field log from a qualitative research team</p></header>
+<nav class="nav" aria-label="Site"><div class="wrap"><a href="index.html#workflows">Key workflows</a><a href="blog.html">Posts</a><a href="resources.html">Resources</a><a href="about.html">About</a><a class="cta" href="index.html#subscribe">Subscribe</a><span class="nav-icos"><a class="nav-ico" href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a class="nav-ico" href="https://x.com/aiqualitatively" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a></span></div></nav>
 
 
 <div class="layout solo">
@@ -49,16 +29,17 @@
 
 <header class="post-header">
   <h1 class="post-title">Coding interviews &amp; Obsidian</h1>
-  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>OCT 2026</span><span>&middot;</span><span class="post-format">WORKFLOWS</span></div>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>OCT 2026</span><span>&middot;</span><span class="post-format">STEP 04 OF 6 &middot; ANALYSIS</span></div>
 </header>
 
 <div class="post-body">
-<p>Although traditional coding softwares such as Dedoose and NVivo are incorporating LLMs, and new tools are being built around them, we decided not to use any of those softwares and instead to create our own coding tool from scratch. Those softwares are very easy to use, but their AI tools are not transparent to the user. The way these new tools work is that the user uploads their transcript and the tool suggests codes. However, how it suggests them and why is not transparent to the user.</p>
+<p>Although traditional coding softwares such as <a href="https://www.dedoose.com/" target="_blank" rel="noopener">Dedoose</a> and <a href="https://lumivero.com/products/nvivo/" target="_blank" rel="noopener">NVivo</a> are incorporating LLMs, and new tools are being built around them, we decided not to use any of those softwares and instead to create our own coding tool from scratch. Those softwares are very easy to use, but their AI tools are not transparent to the user. The way these new tools work is that the user uploads their transcript and the tool suggests codes. However, how it suggests them and why is not transparent to the user.</p>
 <h2>Our coding tool is built in Obsidian</h2>
-<p>We built our own coding tool using a platform called Obsidian. At its most basic, Obsidian is an environment that allows you to link different pages of text files, creating something that looks like a wiki.</p>
+<p>We built our own coding tool using a platform called <a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a>. At its most basic, Obsidian is an environment that allows you to link different pages of text files, creating something that looks like a wiki.</p>
 
-<p>We tried to replicate the traditional coding platforms in our Obsidian. We had folders with our interviews, our codebook, and a coding skill. We used Quadro, an Obsidian plugin designed by sociologist Chris Grieser as an open alternative to MAXQDA and Atlas.ti. Quadro allows us to select a passage and assign a code to it. Quadro then turns that code in the transcript into a link and keeps a page for the code, which links back to every passage in the corpus it is assigned to. You can use Quadro on its own to hand code the interviews. We are also experimenting with using LLM coding in our Obsidian vault.</p>
+<p>We tried to replicate the traditional coding platforms in our Obsidian. We had folders with our interviews, our codebook, and a coding skill. We used <a href="https://github.com/chrisgrieser/obsidian-quadro" target="_blank" rel="noopener">Quadro</a>, an Obsidian plugin designed by sociologist Chris Grieser as an open alternative to <a href="https://www.maxqda.com/" target="_blank" rel="noopener">MAXQDA</a> and <a href="https://atlasti.com/" target="_blank" rel="noopener">Atlas.ti</a>. Quadro allows us to select a passage and assign a code to it. Quadro then turns that code in the transcript into a link and keeps a page for the code, which links back to every passage in the corpus it is assigned to. You can use Quadro on its own to hand code the interviews. We are also experimenting with using LLM coding in our Obsidian vault.</p>
 
+<details class="more"><summary>How do I set up Obsidian and Quadro?</summary><p>Obsidian is a free app for Mac, Windows and Linux. It does not store your notes in a database. A "vault" is an ordinary folder of text files on your computer, written in Markdown, a way of marking headings and links with plain characters. A link between two pages is the page name inside double square brackets.</p><p>Quadro is a free plugin that adds coding commands to Obsidian. Because everything is a text file, a code is a file too: assigning a code writes a link into the transcript file and a link back into the code's file. To install it, follow the steps on <a href="https://github.com/chrisgrieser/obsidian-quadro" target="_blank" rel="noopener">Quadro's page</a>, then point it at the folders that hold your transcripts and your codes.</p><p>The vault is a folder, so it lives wherever you put it. Ours holds only de-identified transcripts.</p></details>
 <h2>The AI proposes codes, and we approve or decline them</h2>
 <p>Our coding skill is a set of written instructions that the LLM follows as it reads our interviews. For every passage it proposes codes, which we then approve or decline. The one thing we did not like about Quadro is that it did not let us code whole passages and then have overlapping passages carry different codes, so that is something we changed by writing it into the coding skill.</p>
 
@@ -75,18 +56,20 @@
 <figcaption>The page the program builds for one code: the definition, the coding rule, then every passage coded to it with a link back to the turn it came from.</figcaption>
 </figure>
 
+<details class="more"><summary>What is the program?</summary><p>A Python script that runs on our own computer. Every code application in the vault is a link inside a text file, so the script reads the files, finds each link, and pulls out the passage it sits in. It writes the passages onto the page for that code.</p><p>It also writes a CSV file, a table that opens in Excel, R or Stata. Each row is one code applied to one passage, with columns for the interview, the code, who applied it, the date, and the model if an LLM proposed it.</p></details>
 <h2>Why we built it: control and replicability</h2>
 <p>The reason we created this skill was because we wanted to be able to experiment with LLM coding, but have full control over the way it is happening, and reach a level of replicability where, when coding the same interview repeatedly, we are getting the same codes every time.</p>
 <p class="see">Want to know more? <a href="data-security.html" target="_blank" rel="noopener">Which data an AI is allowed to read</a></p>
 </div>
 
+<nav class="steps" aria-label="Workflow steps"><a href="deidentify.html">&larr; Step 03 &middot; De-identifying data</a><a href="rag.html">Step 05 &middot; Managing large amounts of data &rarr;</a></nav>
 </div><!-- /main -->
 
 </div><!-- /layout -->
 
 <footer>
-  <p>This site is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
-  <p style="margin-top:0.6rem"><a href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener">Star this site on GitHub</a></p>
+  <p>This site is kept by Saskia Wright and Daniel &Aacute;vila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+  <p><a href="https://github.com/saskiawright/methods-website" target="_blank" rel="noopener">Star this site on GitHub</a></p>
 </footer>
 
 <script src="site.js"></script>

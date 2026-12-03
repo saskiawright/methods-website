@@ -30,3 +30,6 @@ team.html
 
 # session logs, never publish
 *-logs.txt
+resources-mockup*.html
+mockup-skin*.css
+skin-*.html
