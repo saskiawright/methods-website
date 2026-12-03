@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Qualitatively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* prototype-only: Claude Blattman-style home. side rail, tagline beside the title, short intro, a clear down, stacked sections */
+html { scroll-behavior: smooth; }
+body { padding-top: 2rem; }
+.layout { gap: 4rem; min-height: 0; }
+.main { max-width: 860px; }
+.sidebar { padding-top: 0.9rem; }
+.sidebar .rail-group { margin-top: 0; }
+ul.pages a.cur { color: var(--accent); font-weight: 600; }
+ul.pages li:has(a.cur) { border-left-color: var(--accent); }
+.sidebar ul.pages li { padding: 0.45rem 0 0.45rem 0.7rem; }
+
+/* header: title and tagline side by side */
+.brand { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; margin: 0 0 1.6rem; }
+.brand .title-row { margin: 0; }
+.brand .tagline { font-size: 0.85rem; color: var(--muted); padding-top: 0.35rem; }
+
+.intro { font-size: 1.05rem; line-height: 1.7; margin: 0 0 1.4rem; max-width: 640px; }
+.down {
+  display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none;
+  font-size: 0.86rem; font-weight: 700; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--rule)); border-radius: 999px; padding: 0.5rem 1.05rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.down:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+
+.panel { border-radius: 14px; padding: 1.7rem 1.8rem 1.9rem; margin: 3rem 0 0; scroll-margin-top: 1.5rem; }
+.panel.one { background: #1f1e26; border: 1px solid var(--rule); }
+.panel.two { background: color-mix(in srgb, var(--accent) 8%, var(--bg)); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--rule)); }
+.panel.three { background: var(--card); border: 1px solid var(--rule); }
+.panel h2.ph { font-size: 1.25rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 1.3rem; }
+.panel h3.ph3 { font-size: 1.05rem; font-weight: 700; color: var(--ink-strong); margin: 2rem 0 1rem; }
+.panel h2.ph + h3.ph3 { margin-top: 0; }
+
+.six { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.card { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.3rem 0.4rem; }
+.card .rail-group { margin: 0 0 0.7rem; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+ol.steps a, ol.steps .item { font-size: 0.95rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; }
+ol.steps a:hover { color: var(--accent); }
+ol.steps .todo { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-top: 0.15rem; }
+.panel.two ol.steps li { border-top-color: color-mix(in srgb, var(--accent) 18%, var(--rule)); }
+.panel.two ol.steps li:first-child { border-top: 0; padding-top: 0; }
+
+.more { display: inline-block; margin-top: 1.1rem; font-size: 0.86rem; font-weight: 600; }
+footer { margin-top: 3rem; }
+@media (max-width: 780px) { .six { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <h2 class="rail-group"><span>Menu</span></h2>
+  <ul class="pages">
+    <li><a class="cur" href="#top">Home</a></li>
+    <li><a href="#workflows">Workflows</a></li>
+    <li><a href="#essentials">Essentials</a></li>
+    <li><a href="about-mockup-v13.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+</aside>
+
+<div class="main" id="top">
+
+<div class="brand">
+  <div class="title-row">
+    <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+    <p class="site-name"><a href="#top">AI Qualitatively</a></p>
+  </div>
+  <span class="tagline">A field log from a qualitative research team</span>
+</div>
+
+<p class="intro">We are keeping a log of the tools we are experimenting with and the problems we are solving, on qualitative methods and the use of AI in them.</p>
+<a class="down" href="#workflows">Our essential workflows <span aria-hidden="true">&darr;</span></a>
+
+<section class="panel one" id="workflows">
+  <h2 class="ph">Our essential workflows</h2>
+  <div class="six">
+    <div class="card">
+      <h3 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h3>
+      <ol class="steps">
+        <li><span class="n">01</span><a href="transcription.html">Transcribing our interviews</a></li>
+        <li><span class="n">02</span><a href="cleaning.html">Cleaning transcripts</a></li>
+        <li><span class="n">03</span><a href="deidentify.html">How we de-identify</a></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h3>
+      <ol class="steps">
+        <li><span class="n">04</span><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
+        <li><span class="n">05</span><a href="rag.html">We built our own RAG</a></li>
+        <li><span class="n">06</span><a href="data-security.html">Data security</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="panel two" id="essentials">
+  <h2 class="ph">Essentials for new users</h2>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="item">What an AI agent is, and how it differs from a chatbot<span class="todo">to write</span></span></li>
+    <li><span class="n">02</span><a href="data-security.html">Keeping interview data safe</a></li>
+  </ol>
+
+  <h3 class="ph3">Next steps for intermediate and advanced users</h3>
+  <ol class="steps">
+    <li><span class="n">01</span><a href="rag.html">What a RAG is, and why an agent alone is not enough</a></li>
+    <li><span class="n">02</span><span class="item">How this differs from NVivo and Dedoose, better and worse<span class="todo">to write</span></span></li>
+    <li><span class="n">03</span><a href="bible.html">Testing AI coding before you trust it</a></li>
+  </ol>
+</section>
+
+<section class="panel three" id="blog">
+  <h2 class="ph">Blog</h2>
+  <ul class="entries">
+    <li>
+      <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
+      <div class="entry-title"><a href="bible.html">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
+      <p class="entry-sub">Daniel &Aacute;vila Vera &middot; The same Bible chapters rated for tax talk eighteen different ways, changing only the model, the prompt and the language.</p>
+    </li>
+  </ul>
+  <a class="more" href="blog.html">All posts &rarr;</a>
+</section>
+
+</div><!-- /main -->
+
+</div><!-- /layout -->
+
+<footer>
+  <p>This blog is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
+
+</body>
+</html>

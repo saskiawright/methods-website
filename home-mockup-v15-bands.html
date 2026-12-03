@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Qualitatively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* prototype-only: full-width colour bands. header, workflow, readers, footer each get their own tone */
+html { scroll-behavior: smooth; }
+body { max-width: none; padding: 0; }
+.wrap { max-width: 1176px; margin: 0 auto; padding: 0 2rem; }
+
+.band-header { background: var(--bg); padding: 1.6rem 0 1.2rem; }
+.masthead { display: flex; align-items: flex-start; gap: 2.8rem; flex-wrap: wrap; }
+.masthead .title-row { margin: 0; }
+.tagline { margin: 0.1rem 0 0 2.75rem; font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+.masthead nav { display: flex; gap: 1.6rem; padding-top: 0.55rem; font-size: 0.92rem; font-weight: 600; }
+.masthead nav a { color: var(--ink); text-decoration: none; }
+.masthead nav a:hover, .masthead nav a.current { color: var(--accent); }
+
+/* band 1: the workflow, fills the first screen */
+.band-workflow {
+  background: #1f1e26; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 2.2rem 0 2.6rem;
+}
+.band-title { font-size: 1.25rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 1.3rem; }
+.six { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 900px; }
+.card {
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.3rem 0.4rem;
+}
+.card .rail-group { margin: 0 0 0.7rem; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+ol.steps a { font-size: 0.95rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; }
+ol.steps a:hover { color: var(--accent); }
+
+/* band 2: reader types, answered by scrolling, not clicking */
+.band-readers { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); padding: 2.4rem 0 3rem; }
+.readers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.reader { background: color-mix(in srgb, var(--accent) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule)); border-radius: 12px; padding: 1.2rem 1.2rem 1.4rem; }
+.reader h3 { font-size: 0.95rem; line-height: 1.4; margin: 0 0 0.7rem; color: var(--ink-strong); }
+.reader p { font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* band 3: recent posts */
+.band-posts { background: #1f1e26; border-top: 1px solid var(--rule); padding: 2.4rem 0 3.4rem; }
+.band-posts ul.entries { max-width: 760px; }
+.band-posts ul.entries li { border-bottom: 1px solid var(--rule); }
+
+/* band 4: footer */
+.band-footer { background: var(--bg); padding: 2.2rem 0 3rem; }
+.band-footer footer { margin: 0; padding: 0; border: 0; }
+.band-footer .tag { color: var(--ink); margin: 0 0 0.8rem; }
+
+@media (max-width: 900px) { .readers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 780px) { .six, .readers { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="band-header">
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="title-row">
+          <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+          <p class="site-name"><a href="home-mockup-v15-bands.html">AI Qualitatively</a></p>
+        </div>
+        <p class="tagline">A field log from a qualitative research team</p>
+      </div>
+      <nav>
+        <a href="#workflow" class="current">Our workflow</a>
+        <a href="#start">Start here</a>
+        <a href="blog.html">Blog</a>
+        <a href="about-mockup-v13.html">About</a>
+      </nav>
+    </header>
+  </div>
+</div>
+
+<div class="band-workflow" id="workflow">
+  <div class="wrap">
+    <h1 class="band-title">Our workflow</h1>
+    <div class="six">
+      <section class="card">
+        <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h2>
+        <ol class="steps">
+          <li><span class="n">01</span><a href="transcription.html">Transcribing our interviews</a></li>
+          <li><span class="n">02</span><a href="cleaning.html">Cleaning transcripts</a></li>
+          <li><span class="n">03</span><a href="deidentify.html">How we de-identify</a></li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h2>
+        <ol class="steps">
+          <li><span class="n">04</span><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
+          <li><span class="n">05</span><a href="rag.html">We built our own RAG</a></li>
+          <li><span class="n">06</span><a href="data-security.html">Data security</a></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="band-readers" id="start">
+  <div class="wrap">
+    <h2 class="band-title">Start here</h2>
+    <div class="readers">
+      <div class="reader"><h3>I have only used ChatGPT</h3><p>Placeholder: a few plain lines on what these tools are.</p></div>
+      <div class="reader"><h3>I use Claude Code or Codex</h3><p>Placeholder: why that alone is not enough, and what a RAG is.</p></div>
+      <div class="reader"><h3>I already use NVivo or Dedoose</h3><p>Placeholder: how this differs, better and worse.</p></div>
+      <div class="reader"><h3>I am worried about our data</h3><p>Placeholder: what stays local, and the university-approved options.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="band-posts" id="posts">
+  <div class="wrap">
+    <h2 class="band-title">Recent blog posts</h2>
+    <ul class="entries">
+      <li>
+        <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
+        <div class="entry-title"><a href="bible.html">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
+        <p class="entry-sub">Daniel &Aacute;vila Vera &middot; The same Bible chapters rated for tax talk eighteen different ways, changing only the model, the prompt and the language.</p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="band-footer">
+  <div class="wrap">
+    <footer>
+      <p>This blog is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>

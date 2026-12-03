@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI skills &mdash; AI Qualitatively</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,23 +15,38 @@
 </head>
 <body>
 
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Site menu">
+  <button class="close" id="close" type="button">&larr; Close</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#workflows">Workflows</a></li>
+    <li><a href="index.html#essentials">Other essentials</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Posts</a></li>
+  </ul>
+</nav>
+
+<div class="topbar">
+  <button class="menu-btn" id="open" type="button" aria-controls="drawer">Menu</button>
+  <div class="brand">
+    <div class="title-row">
+      <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
+      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+    </div>
+    <span class="tagline">A field log from a qualitative research team</span>
+  </div>
+</div>
+
+
 <div class="layout solo">
 
 <div class="main">
 
-<div class="title-row">
-  <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
-  <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
-</div>
 
-<nav class="tabs">
-  <a href="index.html">Home</a>
-  <a href="tools.html">Tools</a>
-  <a href="team.html">Team</a>
-  <a href="blog.html">Blog</a>
-</nav>
 
-<a class="back-link" href="tools.html">&larr; Tools</a>
+<a class="back-link" href="index.html">&larr; Home</a>
 
 <header class="post-header">
   <h1 class="post-title">AI skills</h1>
@@ -50,13 +68,9 @@
 </div><!-- /layout -->
 
 <footer>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="tools.html">Tools</a>
-    <a href="team.html">Team</a>
-    <a href="blog.html">Blog</a>
-  </nav>
+  <p>This site is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
 </footer>
 
+<script src="site.js"></script>
 </body>
 </html>

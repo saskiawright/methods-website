@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Qualitatively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* prototype-only: quiet single column, menu drawer that opens on click, one panel colour throughout */
+html { scroll-behavior: smooth; }
+body { max-width: 980px; padding-top: 1.8rem; }
+
+.topbar { display: flex; align-items: flex-start; gap: 1.5rem; margin: 0 0 2rem; }
+.topbar .title-row { gap: 0.75rem; }
+.topbar .logo-mark { width: 1.6rem; height: 1.6rem; font-size: 0.72rem; border-radius: 4px; }
+.topbar .menu-btn { margin-top: 0.25rem; }
+.brand { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.brand .title-row { margin: 0; }
+.brand .tagline { font-size: 0.85rem; color: var(--muted); padding-top: 0.35rem; }
+.menu-btn {
+  font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink); cursor: pointer;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.95rem;
+}
+.menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* drawer */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 270px; z-index: 11; padding: 1.6rem 1.4rem;
+  background: var(--card); border-right: 1px solid var(--rule); transform: translateX(-100%); transition: transform .22s ease;
+}
+body.open .scrim { opacity: 1; pointer-events: auto; }
+body.open .drawer { transform: none; }
+.drawer .close { font: inherit; font-size: 0.8rem; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0; margin: 0 0 1.4rem; }
+.drawer .close:hover { color: var(--accent); }
+.drawer ul { list-style: none; margin: 0; padding: 0; }
+.drawer li a { display: block; padding: 0.65rem 0; font-size: 1rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.drawer li a:hover { color: var(--accent); }
+
+.intro { font-size: 1.05rem; line-height: 1.7; margin: 0 0 2.6rem; max-width: 640px; }
+
+.panel { background: #1f1e26; border: 1px solid var(--rule); border-radius: 14px; padding: 1.6rem 1.8rem 1.8rem; margin: 0 0 1.6rem; scroll-margin-top: 1.5rem; }
+.panel h2 { font-size: 1.2rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 1.3rem; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+.cols h3 { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin: 0 0 0.9rem; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: 0.5rem; padding: 0.65rem 0; border-top: 1px solid var(--rule); }
+ol.steps li:first-child { border-top: 0; padding-top: 0; }
+ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+ol.steps a, ol.steps .item { font-size: 0.95rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; }
+ol.steps a:hover { color: var(--accent); }
+ol.steps .todo { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); margin-top: 0.1rem; }
+.more { display: inline-block; margin-top: 0.4rem; font-size: 0.86rem; font-weight: 600; }
+footer { margin-top: 2.6rem; }
+@media (max-width: 780px) { .cols { grid-template-columns: 1fr; gap: 1.6rem; } }
+</style>
+</head>
+<body>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Site menu">
+  <button class="close" id="close">&larr; Close</button>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#workflows">Workflows</a></li>
+    <li><a href="#essentials">Essentials</a></li>
+    <li><a href="about-mockup-v13.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+</nav>
+
+<div id="top">
+
+<div class="topbar">
+  <button class="menu-btn" id="open" aria-controls="drawer">Menu</button>
+  <div class="brand">
+    <div class="title-row">
+      <p class="site-name"><a href="#top">AI Qualitatively</a></p>
+      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+    </div>
+    <span class="tagline">A field log from a qualitative research team</span>
+  </div>
+</div>
+
+<p class="intro">We are keeping a log of the tools we are experimenting with and the problems we are solving, on qualitative methods and the use of AI in them.</p>
+
+<section class="panel" id="workflows">
+  <h2>Our workflows</h2>
+  <div class="cols">
+    <div>
+      <h3>Data collection</h3>
+      <ol class="steps">
+        <li><span class="n">01</span><a href="transcription.html">Transcribing our interviews</a></li>
+        <li><span class="n">02</span><a href="cleaning.html">Cleaning transcripts</a></li>
+        <li><span class="n">03</span><a href="deidentify.html">How we de-identify</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Analysis</h3>
+      <ol class="steps">
+        <li><span class="n">04</span><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
+        <li><span class="n">05</span><a href="rag.html">We built our own RAG</a></li>
+        <li><span class="n">06</span><a href="data-security.html">Data security</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="essentials">
+  <h2>Where to start</h2>
+  <div class="cols">
+    <div>
+      <h3>Essentials for new users</h3>
+      <ol class="steps">
+        <li><span class="n">01</span><span class="item">What an AI agent is, and how it differs from a chatbot<span class="todo">to write</span></span></li>
+        <li><span class="n">02</span><a href="data-security.html">Keeping interview data safe</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Next steps for intermediate and advanced users</h3>
+      <ol class="steps">
+        <li><span class="n">01</span><a href="rag.html">What a RAG is, and why an agent alone is not enough</a></li>
+        <li><span class="n">02</span><span class="item">How this differs from NVivo and Dedoose, better and worse<span class="todo">to write</span></span></li>
+        <li><span class="n">03</span><a href="bible.html">Testing AI coding before you trust it</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="blog">
+  <h2>Blog</h2>
+  <ul class="entries">
+    <li>
+      <div class="entry-meta"><span class="entry-date">OCT 2026</span><span class="entry-format">ESSAY</span></div>
+      <div class="entry-title"><a href="bible.html">Eighteen Ways of Reading the Bible: A field test of AI qualitative tagging</a></div>
+      <p class="entry-sub">Daniel &Aacute;vila Vera &middot; The same Bible chapters rated for tax talk eighteen different ways, changing only the model, the prompt and the language.</p>
+    </li>
+  </ul>
+  <a class="more" href="blog.html">All posts &rarr;</a>
+</section>
+
+</div><!-- /top -->
+
+<footer>
+  <p>This blog is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
+
+<script>
+(function () {
+  var b = document.body;
+  function open() { b.classList.add('open'); }
+  function close() { b.classList.remove('open'); }
+  document.getElementById('open').addEventListener('click', open);
+  document.getElementById('close').addEventListener('click', close);
+  document.getElementById('scrim').addEventListener('click', close);
+  document.querySelectorAll('#drawer a').forEach(function (a) { a.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+</body>
+</html>

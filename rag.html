@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>We built our own RAG — AI Qualitatively</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,50 +15,52 @@
 </head>
 <body>
 
-<div class="layout">
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Site menu">
+  <button class="close" id="close" type="button">&larr; Close</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#workflows">Workflows</a></li>
+    <li><a href="index.html#essentials">Other essentials</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Posts</a></li>
+  </ul>
+</nav>
 
-<aside class="sidebar">
-  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h2>
-  <ul class="pages">
-    <li><a href="transcription.html">Transcribing our interviews</a></li>
-    <li><a href="cleaning.html">Cleaning transcripts</a></li>
-    <li><a href="deidentify.html">How we de-identify</a></li>
-  </ul>
-  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h2>
-  <ul class="pages">
-    <li><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
-    <li><a href="rag.html" class="current">We built our own RAG</a></li>
-    <li><a href="data-security.html">Data security</a></li>
-  </ul>
-</aside>
+<div class="topbar">
+  <button class="menu-btn" id="open" type="button" aria-controls="drawer">Menu</button>
+  <div class="brand">
+    <div class="title-row">
+      <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
+      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+    </div>
+    <span class="tagline">A field log from a qualitative research team</span>
+  </div>
+</div>
+
+
+<div class="layout solo">
 
 <div class="main">
 
-<div class="title-row">
-  <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
-  <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
-</div>
-
-<nav class="tabs">
-  <a href="index.html">Home</a>
-  <a href="tools.html">Tools</a>
-  <a href="team.html">Team</a>
-  <a href="blog.html">Blog</a>
-</nav>
 
 
 <header class="post-header">
   <h1 class="post-title">We built our own RAG</h1>
-  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>JUL 2026</span><span>&middot;</span><span class="post-format">WORKFLOWS</span></div>
 </header>
 
 <div class="post-body">
+<h2>What a RAG does that an LLM does not</h2>
 <p>When an LLM answers, it is drawing on its memory of a huge amount of text, everything it was trained on. Some tools also let it search the web first, which widens where the answer can come from even further. That is what makes it powerful, and for research it is also the problem, because you can never be sure an answer came from your own sources rather than from somewhere else. A RAG is the opposite: you give it a small, defined set of sources, it can only answer from those, and it shows you the exact place each part of the answer came from.</p>
 
 <p>You also cannot tell, with an LLM, whether it has repeated what a source actually said or quietly reworded it. A RAG hands you back the exact words it found.</p>
 
-<p>We were doing data work, and we needed to ask our questions of the specific interviews we had collected, so we needed a RAG. Those interviews are our data, and any answer about them has to come from what was actually said in them. As with everything an LLM reads, the versions we use are de-identified first.</p>
+<h2>Why we needed one</h2>
+<p>We were doing data work, and we needed to ask our questions of the specific interviews we had collected, so we needed a RAG. Those interviews are our data, and any answer about them has to come from what was actually said in them. As with everything an LLM reads, the versions we use are <a href="deidentify.html" target="_blank" rel="noopener">de-identified</a> first.</p>
 
+<h2>Where NotebookLM fell short</h2>
 <p>We were using NotebookLM, but it was not rigorous enough. Once it found a couple of sources that answered a question, it would stop there and never work through the rest of the corpus, where there were often more relevant sources. We also could not feed it as many of our interviews as we wanted, or tell it how many answers to return or how much relevance should count.</p>
 
 <figure class="shot">
@@ -63,6 +68,7 @@
 <figcaption>The controls we could not get anywhere else: filter by respondent or year, choose how the retrieval runs, and set a minimum relevance so weak matches are dropped rather than padded into the answer.</figcaption>
 </figure>
 
+<h2>What we built</h2>
 <p>And so we built our own. <span class="muted">(To be continued.)</span></p>
 
 <figure class="shot">
@@ -76,13 +82,9 @@
 </div><!-- /layout -->
 
 <footer>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="tools.html">Tools</a>
-    <a href="team.html">Team</a>
-    <a href="blog.html">Blog</a>
-  </nav>
+  <p>This site is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
 </footer>
 
+<script src="site.js"></script>
 </body>
 </html>

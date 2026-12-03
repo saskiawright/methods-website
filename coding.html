@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coding interviews &amp; Obsidian &mdash; AI Qualitatively</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,48 +15,51 @@
 </head>
 <body>
 
-<div class="layout">
-
-<aside class="sidebar">
-  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h2>
-  <ul class="pages">
-    <li><a href="transcription.html">Transcribing our interviews</a></li>
-    <li><a href="cleaning.html">Cleaning transcripts</a></li>
-    <li><a href="deidentify.html">How we de-identify</a></li>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Site menu">
+  <button class="close" id="close" type="button">&larr; Close</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#workflows">Workflows</a></li>
+    <li><a href="index.html#essentials">Other essentials</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Posts</a></li>
   </ul>
-  <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h2>
-  <ul class="pages">
-    <li><a href="coding.html" class="current">Coding interviews &amp; Obsidian</a></li>
-    <li><a href="rag.html">We built our own RAG</a></li>
-    <li><a href="data-security.html">Data security</a></li>
-  </ul>
-</aside>
+</nav>
 
-<div class="main">
-
-<div class="title-row">
-  <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
-  <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
+<div class="topbar">
+  <button class="menu-btn" id="open" type="button" aria-controls="drawer">Menu</button>
+  <div class="brand">
+    <div class="title-row">
+      <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
+      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+    </div>
+    <span class="tagline">A field log from a qualitative research team</span>
+  </div>
 </div>
 
 
-<nav class="tabs">
-  <a href="index.html">Home</a>
-  <a href="tools.html">Tools</a>
-  <a href="team.html">Team</a>
-  <a href="blog.html">Blog</a>
-</nav>
+<div class="layout solo">
+
+<div class="main">
+
+
+
 
 <header class="post-header">
   <h1 class="post-title">Coding interviews &amp; Obsidian</h1>
-  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>OCT 2026</span><span>&middot;</span><span class="post-format">HOW-TO</span></div>
+  <div class="post-meta"><span>Saskia Wright</span><span>&middot;</span><span>OCT 2026</span><span>&middot;</span><span class="post-format">WORKFLOWS</span></div>
 </header>
 
 <div class="post-body">
-<p>Although traditional coding softwares such as Dedoose and NVivo are incorporating LLMs, and new tools are being built around them, we decided not to use any of those softwares and instead to create our own coding tool from scratch. Those softwares are very easy to use, but their AI tools are not transparent to the user. The way these new tools work is that the user uploads their transcript and the tool suggests codes. However, how it suggests them and why is not transparent to the user. Therefore we built our own coding tool using a platform called Obsidian. At its most basic, Obsidian is an environment that allows you to link different pages of text files, creating something that looks like a wiki.</p>
+<p>Although traditional coding softwares such as Dedoose and NVivo are incorporating LLMs, and new tools are being built around them, we decided not to use any of those softwares and instead to create our own coding tool from scratch. Those softwares are very easy to use, but their AI tools are not transparent to the user. The way these new tools work is that the user uploads their transcript and the tool suggests codes. However, how it suggests them and why is not transparent to the user.</p>
+<h2>Our coding tool is built in Obsidian</h2>
+<p>We built our own coding tool using a platform called Obsidian. At its most basic, Obsidian is an environment that allows you to link different pages of text files, creating something that looks like a wiki.</p>
 
 <p>We tried to replicate the traditional coding platforms in our Obsidian. We had folders with our interviews, our codebook, and a coding skill. We used Quadro, an Obsidian plugin designed by sociologist Chris Grieser as an open alternative to MAXQDA and Atlas.ti. Quadro allows us to select a passage and assign a code to it. Quadro then turns that code in the transcript into a link and keeps a page for the code, which links back to every passage in the corpus it is assigned to. You can use Quadro on its own to hand code the interviews. We are also experimenting with using LLM coding in our Obsidian vault.</p>
 
+<h2>The AI proposes codes, and we approve or decline them</h2>
 <p>Our coding skill is a set of written instructions that the LLM follows as it reads our interviews. For every passage it proposes codes, which we then approve or decline. The one thing we did not like about Quadro is that it did not let us code whole passages and then have overlapping passages carry different codes, so that is something we changed by writing it into the coding skill.</p>
 
 <figure class="shot">
@@ -61,14 +67,17 @@
 <figcaption>A coded turn. The codes sit in a foldable block under the speech, each naming the sentences it covers. This interview is fabricated for the screenshot.</figcaption>
 </figure>
 
-<p>In addition to this, we have a Python script that adds excerpts of the passages where a code was used onto the page for that code. It also writes a CSV with one row per code application, and records who applied the code, when, and with what model. This allows us to keep track of how decisions are being made and compare the coding skill with hand coding.</p>
+<h2>A record of who applied each code, when, and with what model</h2>
+<p>We also have a program that adds excerpts of the passages where a code was used onto the page for that code. It also writes a CSV with one row per code application, and records who applied the code, when, and with what model. This allows us to keep track of how decisions are being made and compare the coding skill with hand coding.</p>
 
 <figure class="shot">
 <img src="assets/vault-code-page.png" alt="A generated page for one code, with its definition and the passages coded to it">
-<figcaption>The page the script builds for one code: the definition, the coding rule, then every passage coded to it with a link back to the turn it came from.</figcaption>
+<figcaption>The page the program builds for one code: the definition, the coding rule, then every passage coded to it with a link back to the turn it came from.</figcaption>
 </figure>
 
+<h2>Why we built it: control and replicability</h2>
 <p>The reason we created this skill was because we wanted to be able to experiment with LLM coding, but have full control over the way it is happening, and reach a level of replicability where, when coding the same interview repeatedly, we are getting the same codes every time.</p>
+<p class="see">Want to know more? <a href="data-security.html" target="_blank" rel="noopener">Which data an AI is allowed to read</a></p>
 </div>
 
 </div><!-- /main -->
@@ -76,13 +85,9 @@
 </div><!-- /layout -->
 
 <footer>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="tools.html">Tools</a>
-    <a href="team.html">Team</a>
-    <a href="blog.html">Blog</a>
-  </nav>
+  <p>This site is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
 </footer>
 
+<script src="site.js"></script>
 </body>
 </html>

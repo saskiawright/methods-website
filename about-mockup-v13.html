@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — AI Qualitatively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* prototype-only: top banner (name left, About / How to / Blog right), no sidebar */
+body { padding-top: 2rem; }
+.page { min-height: calc(100vh - 2rem); }
+.masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); margin: 0 0 3rem; }
+.masthead .title-row { margin: 0 0 0.35rem; }
+.masthead .bio { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.masthead nav { display: flex; gap: 1.8rem; padding-top: 0.55rem; font-size: 0.9rem; font-weight: 600; }
+.masthead nav a { color: var(--ink); text-decoration: none; }
+.masthead nav a:hover, .masthead nav a.current { color: var(--accent); }
+.content { max-width: 860px; }
+.six { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.six .rail-group { margin: 0 0 0.9rem; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+ol.steps li:first-child { padding-top: 0; }
+ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+ol.steps a { font-size: 1rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; }
+ol.steps a:hover { color: var(--accent); }
+@media (max-width: 780px) { .six { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <div>
+    <div class="title-row">
+      <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+      <p class="site-name"><a href="home-mockup-v13-banner.html">AI Qualitatively</a></p>
+    </div>
+    <p class="bio">A field log from a qualitative research team.</p>
+  </div>
+  <nav>
+    <a href="about-mockup-v13.html" class="current">About</a>
+    <a href="home-mockup-v13-banner.html">How to</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+</header>
+
+<div class="content">
+<p>We are keeping a log of the tools we are experimenting with and the problems we are solving, on qualitative methods and the use of AI in them.</p>
+
+<h1 style="margin-top:2.4rem">Who's behind it</h1>
+<ul class="people">
+  <li>
+    <a href="https://harris.uchicago.edu/directory/christopher-blattman">Christopher Blattman</a>
+    <span class="role">Political scientist and economist, Harris School of Public Policy, University of Chicago. Studies why people and societies end up poor, unequal, and violent, and what might change that.</span>
+  </li>
+  <li>
+    <a href="https://sgp.jhu.edu/people/megan-kang/">Megan Kang</a>
+    <span class="role">Sociologist, School of Government and Policy, Johns Hopkins University. Studies violence and crime and how they shape everyday life, combining ethnography and interviews with statistical analysis.</span>
+  </li>
+  <li>
+    Saskia Wright
+    <span class="role">Research assistant, University of Chicago.</span>
+  </li>
+  <li>
+    Daniel Avila Vera
+    <span class="role">Research assistant, University of Chicago.</span>
+  </li>
+</ul>
+<p class="muted">Built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</div><!-- /content -->
+
+</div><!-- /page -->
+
+<footer>
+  <p>This blog is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
+
+</body>
+</html>

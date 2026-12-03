@@ -21,3 +21,12 @@ meetings.html
 .wrangler
 workflows.html
 reading.html
+
+# prototypes and retired pages: kept in the repo, not published
+home-mockup*.html
+about-mockup*.html
+tools.html
+team.html
+
+# session logs, never publish
+*-logs.txt

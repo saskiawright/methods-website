@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Qualitatively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* prototype-only: one "new here" banner above the six pages, all above the fold */
+body { padding-top: 2rem; }
+.layout { gap: 4rem; min-height: calc(100vh - 2rem); }
+.main { max-width: 860px; }
+.title-row { margin-bottom: 0.6rem; }
+.bio { margin-bottom: 1.2rem; }
+.intro { margin-bottom: 1.8rem; }
+.sidebar { padding-top: 0.9rem; }
+.sidebar .rail-group { margin-top: 0; }
+
+/* the banner: one box, one question, three doors */
+.start {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  padding: 1.1rem 1.3rem 1.2rem; margin: 0 0 2.4rem;
+}
+.start .q { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 0.8rem; }
+.start ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.start li a {
+  display: block; height: 100%; text-decoration: none; color: var(--ink-strong);
+  font-size: 0.88rem; font-weight: 600; line-height: 1.45;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.85rem; background: var(--card);
+}
+.start li a:hover { border-color: var(--accent); color: var(--accent); }
+.start li a span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+.start .skeptic { font-size: 0.8rem; color: var(--muted); margin: 0.9rem 0 0; }
+.start .skeptic a { color: var(--ink); }
+
+.six { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.six .rail-group { margin: 0 0 0.9rem; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+ol.steps li:first-child { padding-top: 0; }
+ol.steps li .n { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+ol.steps a { font-size: 1rem; font-weight: 600; color: var(--ink-strong); text-decoration: none; }
+ol.steps a:hover { color: var(--accent); }
+
+@media (max-width: 780px) { .six, .start ul { grid-template-columns: 1fr; gap: 1.5rem; } .start ul { gap: 0.8rem; } }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <h2 class="rail-group"><span>More</span></h2>
+  <ul class="pages">
+    <li><a href="team.html">Team</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+</aside>
+
+<div class="main">
+
+<div class="title-row">
+  <div class="logo-mark">A<span class="logo-i">i</span>Q</div>
+  <p class="site-name"><a href="index.html">AI Qualitatively</a></p>
+</div>
+
+<p class="bio">A field log from a qualitative research team.</p>
+
+<p class="intro">We are keeping a log of the tools we are experimenting with and the problems we are solving, on qualitative methods and the use of AI in them.</p>
+
+<div class="start">
+  <p class="q">New here? Start with the one that sounds like you</p>
+  <ul>
+    <li><a href="#">I have only used ChatGPT<span>What these tools are</span></a></li>
+    <li><a href="#">I use Claude Code or Codex<span>Why that alone is not enough</span></a></li>
+    <li><a href="#">I already use NVivo or Dedoose<span>How this differs, better and worse</span></a></li>
+  </ul>
+  <p class="skeptic">Worried about subjects' data? Read <a href="data-security.html">Data security</a>.</p>
+</div>
+
+<div class="six">
+  <section>
+    <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c-3.1 0-5.6 1.9-5.6 4.3 0 1.4.9 2.7 2.2 3.5l-.6 2.4 2.5-1.3c.5.1 1 .2 1.5.2 3.1 0 5.6-1.9 5.6-4.3S11.1 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Data collection</span></h2>
+    <ol class="steps">
+      <li><span class="n">01</span><a href="transcription.html">Transcribing our interviews</a></li>
+      <li><span class="n">02</span><a href="cleaning.html">Cleaning transcripts</a></li>
+      <li><span class="n">03</span><a href="deidentify.html">How we de-identify</a></li>
+    </ol>
+  </section>
+  <section>
+    <h2 class="rail-group"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Analysis</span></h2>
+    <ol class="steps">
+      <li><span class="n">04</span><a href="coding.html">Coding interviews &amp; Obsidian</a></li>
+      <li><span class="n">05</span><a href="rag.html">We built our own RAG</a></li>
+      <li><span class="n">06</span><a href="data-security.html">Data security</a></li>
+    </ol>
+  </section>
+</div>
+
+</div><!-- /main -->
+
+</div><!-- /layout -->
+
+<footer>
+  <p>This blog is kept by Saskia Wright and Daniel Avila Vera, research assistants at the University of Chicago. The project's principal investigators are Chris Blattman (University of Chicago) and Megan Kang (Johns Hopkins University), and much of what is described here was built alongside fellow research assistants Shay Houseknecht and Maksym Kutsenko.</p>
+</footer>
+
+</body>
+</html>
