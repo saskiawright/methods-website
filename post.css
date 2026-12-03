@@ -64,7 +64,7 @@
 .skill-list li { padding: 0.28rem 0; line-height: 1.6; font-size: 0.9rem; }
 
 .skill-list strong { color: var(--ink-strong); }
-.post-body h2 { margin: 2rem 0 0.7rem; }
+.post-body h2 { font-size: 1.2rem; margin: 2.6rem 0 0.7rem; }
 .post-body h3 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.9rem 0 0.8rem; }
 p.src { font-size: 0.82rem; color: var(--muted); margin: 0 0 1.9rem; }
 

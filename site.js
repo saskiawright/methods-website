@@ -21,10 +21,10 @@
     topnav.appendChild(a.cloneNode(true));
   });
   bar.appendChild(topnav);
-  var here = (location.pathname.split('/').pop() || 'index.html');
+  var here = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
   document.querySelectorAll('#drawer a, .topnav a').forEach(function (a) {
     a.addEventListener('click', close);
     var href = a.getAttribute('href');
-    if (href === here) a.classList.add('cur');
+    if (href.replace(/\.html$/, '') === here) a.classList.add('cur');
   });
 })();

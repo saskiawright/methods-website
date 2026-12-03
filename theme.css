@@ -2,7 +2,7 @@
   --bg: #fbfaf8;
   --ink: #4b4845;
   --ink-strong: #1f1d1c;
-  --muted: #87827b;
+  --muted: #6f6a64;
   --rule: #ebe7e0;
   --accent: #c4344c;
   --card: #f3f0eb;
@@ -170,3 +170,13 @@ footer p { font-size: 0.82rem; line-height: 1.6; max-width: 640px; color: var(--
   .topbar { gap: 0.9rem; }
 }
 @media (max-width: 600px) { .brand .tagline { display: none; } }
+
+/* council fixes, Dec 2026 */
+html { scroll-padding-top: 6.5rem; }                 /* anchor jumps clear the sticky toolbar */
+.drawer { visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
+body.open .drawer { visibility: visible; transition: transform .22s ease; }
+@media (max-width: 600px) {
+  body { padding: 1rem 1.1rem 2.5rem; }
+  .brand .site-name a { font-size: 1.3rem; }
+  #top .panel, #top .duo .card { padding: 1.2rem 1.1rem; }
+}
