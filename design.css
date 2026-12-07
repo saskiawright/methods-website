@@ -214,3 +214,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .a-list .a-row p{max-width:44em}
 .a-list .ini{font-size:2.2rem}
 @media(max-width:560px){.a-list .a-row{grid-template-columns:84px minmax(0,1fr);gap:1rem}.a-list .ini{font-size:1.4rem}}
+
+/* Resource pages: checklist table (New to AI) and columns (skills) */
+.r-table{width:100%;border-collapse:collapse;font-size:1rem}
+.r-table th{text-align:left;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.4rem 0;border-bottom:1px solid var(--rule)}
+.r-table td{padding:.55rem 1.2rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.r-table tr.g td{font:700 1.1rem var(--head);color:var(--ink-strong);padding-top:1.5rem;border-bottom:1px solid var(--ink-strong)}
+.r-table td:last-child{white-space:nowrap;padding-right:0}
+.r-table a,.r-col a{color:var(--accent);text-decoration:none;font-weight:500}
+.r-table a:hover,.r-col a:hover{text-decoration:underline}
+.r-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem}
+.r-col{border-top:2px solid var(--ink-strong);padding-top:.8rem}
+.r-col h3{font:700 1.1rem/1.25 var(--head);color:var(--ink-strong);margin:0 0 .4rem}
+.r-col-d{font-size:.88rem;color:var(--muted);margin:0 0 .7rem}
+.r-col ul{list-style:none;padding:0;margin:0;font-size:.97rem}
+.r-col li{padding:.3rem 0}
+.r-by{color:var(--muted);font-size:.9em}
+@media(max-width:900px){.r-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.r-cols{grid-template-columns:1fr}.r-table td:last-child{white-space:normal}}
