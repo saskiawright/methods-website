@@ -1,0 +1,32 @@
+# x_pass.yaml: OPTIONAL. One weekly search of X shared by both scans.
+# X has no free search. This uses the Grok command-line tool, which costs money per
+# call. Leave enabled: false and both scans skip X and say so in their closing line.
+
+enabled: false
+cache_folder: "~/.claude/weekly-scans/x_pass_cache/"
+cache_fresh_days: 3          # a cache file this recent is reused, never re-run
+max_calls: 8                 # hard ceiling per week across both scans
+window_days: 30              # posts older than this, or with no date, are dropped
+run_serially: true
+
+# The one command each call runs. Put your own Grok wrapper or CLI here.
+command: 'grok --format text -p "<prompt>"'
+
+prompt_suffix: >
+  Use real-time X search. Only posts from the last 30 days. For each post return:
+  handle, ISO date, post URL, a one-sentence summary. Only real posts you can return
+  a URL and a date for.
+
+topic_calls:
+  - id: ai_in_qualitative
+    feeds: both                # lit-scan, ai-tools-scan, or both
+    prompt: >
+      What are qualitative researchers saying about AI: coding and thematic analysis,
+      interviewing, transcription, ethics and consent, and validity?
+  - id: your_field
+    feeds: lit-scan
+    prompt: >
+      EXAMPLE: What are researchers posting about eviction and housing insecurity:
+      new findings, program evaluations and live arguments?
+
+handle_calls: []

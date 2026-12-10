@@ -1,0 +1,28 @@
+# topics.yaml: what /lit-scan looks for.
+# Order is priority order. Replace the two examples with your own topics.
+
+version: 1
+
+topics:
+  - id: t01_example_field
+    name: Eviction and housing insecurity            # EXAMPLE: your main research question
+    description: One or two sentences on what counts. The scan reads this to judge relevance.
+    search_terms:
+      - "eviction"
+      - "housing insecurity"
+      - "tenant organizing"
+    anchor_authors: []          # authors whose new work should always be flagged
+    priority_boost: 2.0         # the score for this topic is multiplied by this
+
+  - id: t02_ai_in_qualitative
+    name: AI in qualitative research
+    description: Studies that test or argue about using language models for coding, transcription, interviewing or analysis.
+    search_terms:
+      - "LLM qualitative coding"
+      - "thematic analysis large language model"
+      - "AI qualitative research"
+    anchor_authors: []
+    priority_boost: 1.0
+
+# Subjects you do not want leading the email. Items mainly about these are logged, not sent.
+low_interest: []

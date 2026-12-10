@@ -1,0 +1,14 @@
+# priorities.yaml: your current workstreams, most important first.
+# A keyword match adds to an item's score; earlier workstreams weigh more.
+
+version: 1
+
+active_workstreams:
+  - name: Example paper on eviction court
+    keywords:
+      - eviction court
+      - legal aid
+  - name: Example methods project
+    keywords:
+      - inter-coder reliability
+      - codebook

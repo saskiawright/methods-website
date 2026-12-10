@@ -1,0 +1,55 @@
+# sources.yaml for /ai-tools-scan. Replace the examples with your own.
+
+version: 1
+
+# ---- Email ----
+email_to: ""        # where the digest goes; empty prints it in chat
+email_from: ""      # the account the email connector should be signed in as
+
+# ---- Your steps: the parts of your workflow a new tool would have to improve ----
+# For each step, write what you do now. The scan only reports a tool if it would
+# change one of these.
+steps:
+  - step: Transcribing interviews
+    now: "EXAMPLE: recorded on a phone, transcribed with a paid service, corrected by hand."
+  - step: Coding interviews
+    now: "EXAMPLE: coded by hand in NVivo against a shared codebook."
+
+# ---- Where the discussion is (read with WebFetch) ----
+discourse_sources:
+  - name: Example newsletter
+    url: https://example.substack.com/feed
+    fetch_strategy: substack_rss
+  - name: Hacker News, AI stories
+    url: "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&numericFilters=points>200"
+    fetch_strategy: json_api
+
+launch_sources: []
+
+# ---- Software you would want release news about even if it changes nothing ----
+vendor_sources:
+  - name: NVivo (Lumivero)
+    url: https://lumivero.com/resources/blog/
+    fetch_strategy: static_html
+  - name: ATLAS.ti
+    url: https://atlasti.com/blog
+    fetch_strategy: static_html
+  - name: MAXQDA
+    url: https://www.maxqda.com/blogpost
+    fetch_strategy: static_html
+
+# ---- GitHub searches, one per step (needs the gh command; skipped without it) ----
+github_discovery:
+  enabled: false
+  queries: []
+
+circles:
+  - AI in general
+  - AI for academics and research
+  - AI in qualitative research
+
+exclude:
+  - predictions and hot takes with no named idea, finding or decision behind them
+  - funding rounds, hires, lawsuits and other corporate news
+  - benchmarks and leaderboards
+  - tools that are merely new

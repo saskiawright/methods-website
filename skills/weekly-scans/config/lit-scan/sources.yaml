@@ -1,0 +1,59 @@
+# sources.yaml: where /lit-scan looks. Replace the examples with your own.
+
+version: 1
+
+# ---- Email ----
+email_to: ""        # where the digest goes; empty prints it in chat
+email_from: ""      # the account the email connector should be signed in as
+
+# ---- Optional: notes on what you are working on, read each run to aim the scan ----
+this_week_files: []      # e.g. ["~/notes/this-week.md"]
+
+# ---- Journals, fetched through Crossref by ISSN (free, no key) ----
+tier_c_journals:
+  - name: Qualitative Research
+    issn: "1468-7941"
+  - name: Qualitative Inquiry
+    issn: "1077-8004"
+  - name: Sociological Methods & Research
+    issn: "0049-1241"
+
+# Extra keyword searches run inside each journal, on top of "every recent article".
+journal_keywords: []
+
+# ---- Preprints ----
+# Keyword searches against SocArXiv (OSF). Leave empty to use the topic search terms.
+osf_keywords: []
+# Extra arXiv queries in arXiv's own syntax, e.g. 'abs:"qualitative coding"'.
+arxiv_extra_queries: []
+# Semantic Scholar searches for recently published papers. Leave empty to use topic names.
+trending_queries: []
+
+# ---- Blogs and newsletters (read with WebFetch) ----
+tier_b_substacks_and_blogs:
+  - name: Example Substack
+    domain: example.substack.com
+    fetch_strategy: substack_rss        # fetches https://<domain>/feed
+  - name: Example blog
+    domain: example.org
+    fetch_strategy: static_html
+    index_url: "https://example.org/blog/"
+
+# ---- Working papers, reports and news (read with WebFetch) ----
+tier_b_reports_and_news: []
+
+# Web searches run every week for news in your field. Four at most.
+news_searches: []
+
+# ---- Bluesky (free) ----
+bluesky_handles:
+  track_b: []            # e.g. ["someone.bsky.social"]
+
+discovery:
+  enabled: true
+  auto_add_min_signal_posts: 2          # on-topic posts before a new voice is followed
+  auto_retire_after_quiet_weeks: 8
+  bluesky_queries:
+    track_b: []          # e.g. ["qualitative research AI"]. Needs ~/.config/bsky/env
+
+bluesky_discovered_voices: []
