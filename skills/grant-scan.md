@@ -1,3 +1,7 @@
+---
+description: "Run a research project's grant search: refresh opportunities by angle, verify every deadline on the funder's own page, keep a tracker, profile chosen funders and settle the pitch with you before drafting. Use when you want to find or pursue grants for a project."
+---
+
 # /grant-scan: grant portfolio pipeline
 
 A repeatable way to run a research project's grant search: refresh the list of opportunities, update the tracker, choose targets with you, profile each funder, settle the pitch for each one, and hand off to drafting. It is a pre-filter and a scaffold, not an autopilot. It stops at every decision that is yours.
@@ -18,9 +22,9 @@ You do not have to write these by hand. Copy this file to `~/.claude/commands/`,
 
 ## First run: guided setup
 
-If no grants folder has been named yet, do this one step at a time, waiting for an answer at each:
+If `~/.claude/grant-scan-state.json` does not exist, no grants folder has been named yet. Do this one step at a time, waiting for an answer at each:
 
-1. Ask where the grants folder should live. Create nothing until they answer.
+1. Ask where the grants folder should live. Create nothing until they answer. Then create it with two empty subfolders, `Funder_Profiles/` and `_archive/`.
 2. **Build the project profile by interview.** Ask, in turn: what the project is in two sentences; who is on it and who could be the lead applicant at which institution; what data and access it has that others do not; what methods it uses; what it argues. Then propose two to four **angles** (distinct ways to pitch the same project to different kinds of funder) and, for each, the kinds of funder and the search words that go with it. Write `Project_Profile.md` and show it for a yes.
 3. Ask for any funders already known, applied to, or ruled out, with deadlines if they know them. Write `grants_tracker.md` with four sections: AWARDED, SUBMITTED, SCOPING, OPTIONS.
 4. Ask whether past proposals, pitches or concept notes exist, and where. Record the paths in the profile under "Existing material".
@@ -48,7 +52,7 @@ If no grants folder has been named yet, do this one step at a time, waiting for 
 
 ## Phase 0: Load context
 
-Read `Project_Profile.md`, `grants_tracker.md`, and every file in `Funder_Profiles/`. Stop and say so if either of the first two is missing.
+Read the grants folder path from `~/.claude/grant-scan-state.json`, then `Project_Profile.md`, `grants_tracker.md`, and every file in `Funder_Profiles/`. Stop and say so if either of the first two is missing.
 
 ## Phase 1: Scan for opportunities, by angle
 
@@ -72,7 +76,7 @@ For each chosen funder, refresh its profile or research and write one in `Funder
 
 ## Phase 6: Settle the angle for each target, then STOP (rule 4)
 
-Brief the user on the funder and discuss the specific angle: which resources to assemble, what claim carries the weight, how it differs from the project's other applications. This is a conversation, not a delivery. When they confirm, write an "Angle (agreed <date>)" block into the funder's profile and add the application to their to-do list with deadline, one-line angle, components and lead applicant.
+Brief the user on the funder and discuss the specific angle: which resources to assemble, what claim carries the weight, how it differs from the project's other applications. This is a conversation, not a delivery. When they confirm, write an "Angle (agreed <date>)" block into the funder's profile and add the application under SCOPING in `grants_tracker.md` with deadline, one-line angle, components and lead applicant.
 
 ## Phase 7: Draft
 

@@ -1,3 +1,7 @@
+---
+description: "Monthly check of your Claude setup (instructions, memory, skills, settings, scheduled tasks) and how you used it: applies purely mechanical fixes and gives you a numbered list of proposed edits. Use when you want to tidy or audit your Claude setup."
+---
+
 # /context-tidy: monthly check of how Claude is set up and used
 
 Once a month, reads your whole Claude setup (your instructions file, memory, skills, settings, scheduled tasks) and a summary of how you actually used it, fixes the purely mechanical problems, and hands you a numbered list of proposed edits to say yes or no to.
@@ -11,6 +15,7 @@ Made by Saskia Wright for the AI Qualitatively field log (aiqualitatively.com).
 1. Copy this file to `~/.claude/commands/`.
 2. It works without further setup on a standard Claude Code install, where everything lives under `~/.claude/`. If you keep your instructions, memory or skills somewhere else, tell it where on the first run.
 3. Optional: an email connector, if you want the report emailed as well as printed in chat.
+4. To run it on a schedule, ask Claude to schedule `/context-tidy` on the 1st of each month. Scheduled runs only fire while the Claude app is open and the computer is awake.
 
 ## First run: guided setup
 
@@ -23,7 +28,7 @@ If `~/.claude/context-tidy-state.json` does not exist:
 
 ## What it may change on its own
 
-Before changing anything, save a backup archive of the instructions file, rules, memory and commands to a dated folder, and say where it is.
+Before changing anything, save a backup archive of the instructions file, rules, memory and commands to `~/.claude/backups/context-tidy-YYYY-MM-DD/`, and say where it is.
 
 Then these fixes, and only these, without asking:
 
@@ -42,14 +47,14 @@ Read all of it. Look for:
 - **Contradictions.** Two instructions that cannot both be followed. Quote both.
 - **Stale facts.** A dated claim, path, tool name, person or project status that is no longer true. Check before saying so: does the path exist, is the tool still connected, does a later memory replace it.
 - **Duplication.** The same rule stated in the instructions file and in memory, or in two memories. The instructions file wins; the memory goes.
-- **Weight.** What loads into every session: word counts for the instructions file, the rules and the memory index, against last month's counts. Name anything loaded every session that only matters for one kind of task and could load on demand instead.
-- **Commands and skills.** Two that do overlapping jobs. One that points at a retired tool or a dead path. One that has not been used in 90 days (from Part 2's counts).
+- **Weight.** What loads into every session: word counts for the instructions file, the rules and the memory index, against last month's counts (on the first run there are none; just record them). Name anything loaded every session that only matters for one kind of task and could load on demand instead.
+- **Commands and skills.** Two that do overlapping jobs. One that points at a retired tool or a dead path. One that has not been used in 90 days (from the usage counts Part 2 keeps in the state file).
 - **Scheduled tasks.** Each one's last run against its schedule. A task that has missed runs or failed gets a line.
 - **Permissions.** Exact duplicates, rules for one-off commands that will never recur, and rules broad enough to be worth a second look. Proposals only.
 
 ## Part 2: your habits
 
-Claude Code keeps session transcripts in `~/.claude/projects/`, and they are large. Do not read them whole. Write a script in a scratch folder that walks the `.jsonl` files changed since `last_run` and pulls, per session: project folder, start and end time, number of user turns, number of compactions, slash commands and skills used, and the text of user messages only. Run it with a time limit.
+Claude Code keeps session transcripts in `~/.claude/projects/`, and they are large. Do not read them whole. Write a script in a scratch folder that walks the `.jsonl` files changed since `last_run` (on the first run, the last 90 days) and pulls, per session: project folder, start and end time, number of user turns, number of compactions, slash commands and skills used, and the text of user messages only. Count a skill both when the user typed it (a `<command-name>` tag) and when Claude called it (a `Skill` tool call); either alone undercounts. Run it with a time limit. Add each skill's count and last-used date to the state file, so the 90-day check in Part 1 has three months of history.
 
 From that, look for:
 
@@ -62,7 +67,7 @@ Report patterns, never content. A habit finding names the pattern, how many sess
 
 ## Part 3: new features
 
-Check the Claude Code changelog for the period since `last_run`. Pick at most five things worth adopting, each with what it would replace or change in this setup specifically. Skip anything already in use or already declined.
+Check the Claude Code changelog (https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) for the period since `last_run`. Pick at most five things worth adopting, each with what it would replace or change in this setup specifically. Skip anything already in use or already declined.
 
 ## The report
 
@@ -78,4 +83,4 @@ The user answers with numbers ("do 2, 5, 7; never 4"). Apply the approved edits 
 
 ## State
 
-`~/.claude/context-tidy-state.json`: `last_run`, the setup locations, `protected`, this month's word counts, the proposals declined, and the proposals still open. Open proposals carry forward once, marked as repeats, then drop.
+`~/.claude/context-tidy-state.json`: `last_run`, the setup locations, `protected`, this month's word counts, each skill's use count and last-used date, the proposals declined, and the proposals still open. Open proposals carry forward once, marked as repeats, then drop.

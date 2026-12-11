@@ -1,3 +1,7 @@
+---
+description: "Review your working folders one slice of about 500 files at a time, move junk and superseded versions to a dated holding folder (never deletes), and list the calls that need you. Use when you want to tidy or clean up files or a named folder."
+---
+
 # /file-tidy: file maintenance, one slice every two weeks
 
 Reviews your working folders a slice at a time (about 500 files a run), so every folder gets a full review over a few months without one big run. It makes the clear calls itself, and nothing it does is permanent: files it judges no longer needed are moved to a dated holding folder, never deleted. The calls that need you come as one numbered list in chat.
@@ -12,12 +16,13 @@ This skill needs to know which folders are yours before it touches anything.
 
 1. Copy this file to `~/.claude/commands/`.
 2. Run `/file-tidy`. The first run does the setup below and moves nothing.
+3. To run it on a schedule, ask Claude to schedule `/file-tidy` on the 1st and 15th of each month. Scheduled runs only fire while the Claude app is open and the computer is awake.
 
 ## First run: guided setup
 
 If `~/.claude/file-tidy-state.json` does not exist, do this before anything else, one question at a time:
 
-1. Ask which top-level folder holds their working files (for example `~/Dropbox` or `~/Documents`). List its top level.
+1. Ask which top-level folders hold their working files (for example `~/Dropbox`, `~/Documents`, or both). List the top level of each.
 2. Go through that list with them and sort every folder into one of three groups. Show your guess for each and ask for a yes or corrections:
    - **Mine (act):** they are the main user. Junk and superseded versions may be moved to holding.
    - **Other people's (skip):** shared folders someone else runs. Never read, move or comment on these.
@@ -57,6 +62,8 @@ Each run takes one slice, about 500 files, and stops there:
 A folder that is a reference library (mostly PDFs of articles and books) gets duplicates removed and nothing else.
 
 List files one folder at a time, with a time limit on the command, and skip `.git`, `node_modules`, virtual environments and the holding folder.
+
+**Cloud folders.** In Dropbox, Box, OneDrive or iCloud folders, many files are online-only placeholders, and opening one downloads it, which can take several seconds per file. Judge from name, size and date first, and open a file only when that does not settle it.
 
 ## Step 2: judge each file
 

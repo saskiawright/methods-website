@@ -1,3 +1,7 @@
+---
+description: "Weekly literature email: reads the journals, preprints, blogs and Bluesky accounts in your field and writes one digest of what is new, from your own topics and sources. Use when you want your weekly literature scan or new papers in your field."
+---
+
 # /lit-scan: weekly literature email
 
 Reads the literature your work answers to and boils it down to ONE email a week, so you subscribe to nothing. It covers journals, preprints, blogs and newsletters, working papers and news, Bluesky and (optionally) X.
@@ -28,17 +32,17 @@ At the start of every run, check each item below in order. At the first one that
 2. `python3 -c "import yaml"` succeeds. If not: give the install command.
 3. `topics.yaml` no longer contains the word `EXAMPLE`. If it does: interview the reader instead of sending them to edit a file. Ask what they research, in their own words, then which three to five questions they most want to follow, in order. Write `topics.yaml` for them and show it for a yes.
 4. `sources.yaml` journals: ask which journals they read or wish they read. Look up each ISSN on the journal's own page, write the entries, and show them for a yes. Then ask for any blogs, newsletters or Bluesky accounts they follow.
-5. `relevance.md` and `priorities.yaml`: ask who the email is for and what they are working on this term; write both.
+5. `relevance.md` and `priorities.yaml`: ask who the email is for and what they are working on this term; write both. If they want X searched (it costs money), rewrite the `your_field` prompt in `~/.claude/weekly-scans/config/x_pass.yaml` from their topics and set `enabled: true`; otherwise leave X off.
 6. Email: ask whether they want the digest emailed and to which address; write `email_to` and `email_from` into `sources.yaml`. If no email connector is available, say the digest will print in chat.
 7. Run `/lit-scan --dry-run` logic once and show the draft. Ask what was wrong with it, and adjust the settings files from the answer.
 
-Once all seven pass, skip this section silently on later runs.
+Steps 4 to 7 have no file to check, so they run only while `setup_complete` in `sources.yaml` is not `true`. After step 7, set `setup_complete: true`. Once all seven pass, skip this section silently on later runs.
 
 ## Usage
 
 ```
 /lit-scan              # Full scan: sends the email, updates seen.json
-/lit-scan --dry-run    # Fetch and score, print the draft, skip email and seen.json
+/lit-scan --dry-run    # Fetch and score, print the draft; skip email, seen.json and follow-list edits
 ```
 
 ## Design rules (DO NOT VIOLATE)
@@ -61,7 +65,7 @@ Once all seven pass, skip this section silently on later runs.
 Read from `~/.claude/weekly-scans/config/lit-scan/`. Abort if `topics.yaml` or `sources.yaml` is missing.
 
 1. `topics.yaml`, `sources.yaml`, `priorities.yaml`, `relevance.md`
-2. `seen.json` (initialize `{}` if missing)
+2. `~/.claude/weekly-scans/config/lit-scan/seen.json` (initialize `{}` if missing). The sibling's is `~/.claude/weekly-scans/config/ai-tools-scan/seen.json`.
 3. `~/.claude/weekly-scans/config/x_pass.yaml`
 
 ## Phase 0.5: This week's work (optional)

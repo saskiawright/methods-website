@@ -1,3 +1,7 @@
+---
+description: "Weekly email on what people are saying about AI in research, plus any tool that would change a step of your own workflow, with evidence. Use when you want your weekly AI scan."
+---
+
 # /ai-tools-scan: weekly AI scan
 
 A weekly read of what people are saying and finding about AI, sent to you by email. Two things ship, and nothing else:
@@ -34,7 +38,7 @@ At the start of every run, check each item below in order. At the first one that
 5. Email: ask whether they want it emailed and to which address; write `email_to` and `email_from`.
 6. Run once as a dry run and show the draft. Ask what was wrong with it, and adjust `sources.yaml` from the answer.
 
-Once all six pass, skip this section silently on later runs.
+Steps 4 to 6 have no file to check, so they run only while `setup_complete` in `sources.yaml` is not `true`. After step 6, set `setup_complete: true`. Once all six pass, skip this section silently on later runs.
 
 ## Usage
 
@@ -64,10 +68,10 @@ Once all six pass, skip this section silently on later runs.
 
 Read, aborting if `sources.yaml` is missing:
 
-1. `sources.yaml` and `seen.json` (initialize `{}` if missing).
+1. `sources.yaml` and `~/.claude/weekly-scans/config/ai-tools-scan/seen.json` (initialize `{}` if missing). The sibling's is `~/.claude/weekly-scans/config/lit-scan/seen.json`.
 2. `~/.claude/weekly-scans/config/x_pass.yaml`.
 3. The `now` line of each entry under `steps`. The change test is judged against these sentences.
-4. The three most recent scan logs in `config/ai-tools-scan/scans/`, to know which topics were already covered.
+4. The three most recent scan logs in `~/.claude/weekly-scans/config/ai-tools-scan/scans/`, to know which topics were already covered.
 
 ---
 
@@ -151,7 +155,7 @@ About 800 words, hard cap 1,000. Over budget: cut ALSO NOTED first, then the wea
 
 ## Phase 5: Persist
 
-1. **Scan log** to `config/ai-tools-scan/scans/YYYY-MM-DD_scan.md`: the `now` sentences; the top three topics with all their source links; the bench with every link gathered; every tool considered with its change-test verdict and reason; failed fetches.
+1. **Scan log** to `~/.claude/weekly-scans/config/ai-tools-scan/scans/YYYY-MM-DD_scan.md`: the `now` sentences; the top three topics with all their source links; the bench with every link gathered; every tool considered with its change-test verdict and reason; failed fetches.
 2. **seen.json**: `scan_seen.py add-batch <this seen.json> <today> <tsv_file>` (title, tab, url, tab, source) for everything shipped and everything rejected by the change test, so rejected tools do not come back.
 
 ## Phase 6: Report in chat

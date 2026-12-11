@@ -1,4 +1,5 @@
 ---
+description: "Weekly Mac storage check: clears caches that are always safe to clear, then gives you one numbered list of suggested deletions to veto. Use when your disk is full or you want to know what is taking up space. macOS only."
 allowed-tools: Bash(df:*), Bash(du:*), Bash(find ~/Library/Caches:*), Bash(find ~/.cache:*), Bash(find ~/Downloads:*), Bash(find /Applications:*), Bash(npm cache clean:*), Bash(brew cleanup:*), Bash(ls ~/Downloads*), Bash(ls ~/Library*), Bash(unzip -l:*), Bash(tmutil listlocalsnapshots:*), Bash(tmutil thinlocalsnapshots:*), Bash(ls ~/Desktop*)
 ---
 
@@ -14,6 +15,7 @@ Made by Saskia Wright for the AI Qualitatively field log (aiqualitatively.com). 
 
 1. Copy this file to `~/.claude/commands/`.
 2. Run `/disk-cleanup-scan`. The first run asks three questions and deletes nothing but caches.
+3. To run it on a schedule, ask Claude to schedule `/disk-cleanup-scan` every Monday. Scheduled runs only fire while the Claude app is open and the computer is awake. A scheduled run clears caches and prints the list, and deletes nothing else.
 
 ## First run: guided setup
 
@@ -27,7 +29,10 @@ Write the answers to the state file and carry on.
 
 ## The interaction model
 
-The deliverable is a numbered list in chat. The user reviews it by saying which numbers to keep ("keep 3, keep 7, delete the rest"). Then you delete everything they did not veto.
+The deliverable is a numbered list in chat, in two parts:
+
+- **Delete unless you say keep:** Downloads duplicates, installers, large stale downloads. The user says which numbers to keep ("keep 3, keep 7, delete the rest"), and you delete everything they did not veto.
+- **Only if you say so:** large apps, app data, and Desktop files to move. Nothing here happens unless the user names the number.
 
 - Do NOT ask for approval one item at a time. One list, one reply, then act.
 - Do NOT pad the list with things you are not recommending. If you are deliberately leaving something off, say so in one closing sentence.
@@ -40,7 +45,7 @@ The deliverable is a numbered list in chat. The user reviews it by saying which 
 
 **Out of scope, never scan or touch:**
 - Every folder named in setup question 1, and `~/.claude/` itself.
-- Anything modified in the last 3 days, except installers.
+- Anything modified in the last 3 days, except installers and the Phase 2 caches.
 - Browser profile folders (they hold passwords and bookmarks). Only a browser's `Cache` subfolders are safe, and only if asked.
 
 ## Phase 1: Baseline
@@ -106,9 +111,11 @@ find ~/Downloads -maxdepth 1 -type f \( -iname "*.dmg" -o -iname "*.pkg" \) -exe
 
 ## Phase 4: Print the review list in chat, and wait
 
-Numbered, biggest first, in tiers. One line each: path, size in brackets, short reason. Close with one sentence naming what you left off and why. Then stop and let the user reply.
+Numbered, biggest first, in tiers, with the two parts under their own headings ("Delete unless you say keep", "Only if you say so"). One line each: path, size in brackets, short reason. Close with one sentence naming what you left off and why. Then stop and let the user reply.
 
 ## Phase 5: Delete what survived review
+
+Delete the "Delete unless you say keep" items the user did not veto, and act on only those "Only if you say so" items the user named.
 
 - Write one explicit `rm -f "<full path>"` per line, each followed by an echo confirming it, so the transcript shows what happened.
 - Apps owned by the system cannot be removed from the shell. When blocked, tell the user to drag the app to the Trash in Finder.
@@ -117,4 +124,4 @@ Numbered, biggest first, in tiers. One line each: path, size in brackets, short 
 
 ## Phase 6: Summary
 
-Print: free space before and after Phase 2 (and after Phase 5 if anything was deleted), the full candidate list, what was vetoed, what was deleted, and anything blocked that needs the user in Finder. No file is written.
+Print: free space before and after Phase 2 (and after Phase 5 if anything was deleted), the full candidate list, what was vetoed, what was deleted, and anything blocked that needs the user in Finder. No report file is written.

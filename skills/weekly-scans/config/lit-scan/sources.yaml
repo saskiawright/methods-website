@@ -1,6 +1,7 @@
 # sources.yaml: where /lit-scan looks. Replace the examples with your own.
 
 version: 1
+setup_complete: false   # the guided first run sets this to true when it finishes
 
 # ---- Email ----
 email_to: ""        # where the digest goes; empty prints it in chat
